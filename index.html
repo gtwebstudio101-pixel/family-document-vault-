@@ -15,7 +15,6 @@
       --danger: #ef4444;
       --success: #10b981;
       --primary: #3b82f6;
-      --warning: #f59e0b;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -38,11 +37,7 @@
       flex-wrap: wrap;
       gap: 1rem;
     }
-    .logo {
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
+    .logo { font-size: 1.3rem; font-weight: 700; color: var(--accent); }
     .btn {
       padding: 0.5rem 1rem;
       border: none;
@@ -51,15 +46,13 @@
       cursor: pointer;
       font-size: 0.8rem;
       transition: 0.2s;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
     }
     .btn-primary { background: var(--primary); color: white; }
     .btn-primary:hover { background: #2563eb; }
     .btn-success { background: var(--success); color: white; }
+    .btn-success:hover { background: #059669; }
     .btn-danger { background: var(--danger); color: white; }
-    .btn-warning { background: var(--warning); color: black; }
+    .btn-danger:hover { background: #dc2626; }
     .main-container {
       max-width: 1400px;
       margin: 0 auto;
@@ -70,6 +63,7 @@
     }
     @media (max-width: 900px) {
       .main-container { grid-template-columns: 1fr; }
+      .navbar { padding: 0.6rem 1rem; }
     }
     .sidebar {
       background: var(--card);
@@ -155,7 +149,7 @@
       color: var(--text2);
       font-weight: 600;
     }
-    .form-group input, .form-group select, .form-group textarea {
+    .form-group input, .form-group select {
       padding: 0.6rem 0.8rem;
       background: rgba(255,255,255,0.05);
       border: 1px solid var(--border);
@@ -182,6 +176,22 @@
     .image-upload-box:hover { border-color: var(--accent); }
     .image-upload-box img { max-width: 100%; max-height: 150px; border-radius: 0.3rem; }
     .image-upload-box .placeholder { color: var(--text2); font-size: 0.75rem; }
+    .image-upload-box .remove-btn {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background: var(--danger);
+      color: white;
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 12px;
+      display: none;
+    }
+    .image-upload-box.has-image .remove-btn { display: flex; align-items: center; justify-content: center; }
+    .image-upload-box.has-image .placeholder { display: none; }
     .phone-row { display: flex; gap: 0.4rem; margin-bottom: 0.4rem; align-items: center; }
     .phone-row input { flex: 1; }
     .phone-row select { width: 100px; flex-shrink: 0; }
@@ -203,6 +213,7 @@
       pointer-events: none;
     }
     .toast.show { opacity: 1; }
+    .toast.error { background: var(--danger); }
   </style>
 </head>
 <body>
@@ -211,8 +222,7 @@
     <div class="logo">🏛️ FamilyDocumentVault</div>
     <div>
       <button class="btn btn-success" onclick="exportData()">💾 Backup</button>
-      <button class="btn btn-warning" onclick="importData()">📥 Restore</button>
-      <button class="btn btn-primary" onclick="addNewMember()">➕ Add Member</button>
+      <button class="btn btn-primary" onclick="location.reload()">🔄 Refresh</button>
     </div>
   </nav>
 
@@ -220,6 +230,9 @@
     <aside class="sidebar">
       <input type="text" class="search-box" id="searchInput" placeholder="🔍 Search...">
       <div class="member-list" id="memberList"></div>
+      <button class="btn btn-primary" style="width:100%;margin-top:0.8rem;" onclick="addNewMember()">
+        ➕ Add Family Member
+      </button>
     </aside>
     <main class="content" id="mainContent">
       <div class="empty-state">
@@ -234,17 +247,16 @@
 
   <script>
     // ========================================
-    // CONFIGURATION - REPLACE THESE!
+    // 🔑 PUT YOUR BIN ID AND API KEY HERE
     // ========================================
     const BIN_ID = "69f9b83b36566621a828a96a";
-    const API_KEY = "$2a$10$0Cz7JOxnsdDTERv/99K97.6j1kZXB5nBO8oaCcf4z6fGNO2f7z8Ly";
-    const BIN_URL = https://api.jsonbin.io/v3/b/undefined;
+    const API_KEY = "$2a$10$alNSWVBZM5Lzvl4jXVECI.RRtRAOrQAsRZtNxztUppQbtZ5EQ0we.";
+    const BIN_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
 
     let familyData = {};
     let currentMemberId = null;
     let currentUploadField = null;
 
-    // Toast notification
     function showToast(msg, isError = false) {
       const t = document.getElementById('toast');
       t.textContent = msg;
@@ -253,30 +265,29 @@
       setTimeout(() => t.classList.remove('show'), 3000);
     }
 
-    // Load data from JSONBin
     async function loadData() {
       try {
         const response = await fetch(BIN_URL + '/latest', {
           headers: { 'X-Master-Key': API_KEY }
         });
-        if (!response.ok) throw new Error('Failed to load');
+        if (!response.ok) throw new Error('Cannot connect to database');
         const result = await response.json();
         familyData = result.record || {};
-        
         if (Object.keys(familyData).length === 0) {
-          showToast('No data found. Add a family member!', true);
+          showToast('Database empty. Add a family member!', true);
         }
-        
         if (!currentMemberId || !familyData[currentMemberId]) {
           currentMemberId = Object.keys(familyData)[0] || null;
         }
-        renderAll();
+        renderMemberList();
+        if (currentMemberId) renderForm(currentMemberId);
+        showToast('✅ Data loaded from cloud');
       } catch (error) {
-        showToast('Error loading data: ' + error.message, true);
+        showToast('❌ ' + error.message, true);
+        console.error(error);
       }
     }
 
-    // Save data to JSONBin
     async function saveData() {
       try {
         const response = await fetch(BIN_URL, {
@@ -287,14 +298,14 @@
           },
           body: JSON.stringify(familyData)
         });
-        if (!response.ok) throw new Error('Failed to save');
-        showToast('✅ Saved to cloud! All devices can see this.');
+        if (!response.ok) throw new Error('Save failed');
+        showToast('✅ Saved! All devices can see this.');
       } catch (error) {
-        showToast('Error saving: ' + error.message, true);
+        showToast('❌ ' + error.message, true);
+        console.error(error);
       }
     }
 
-    // Export backup
     function exportData() {
       const blob = new Blob([JSON.stringify(familyData, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -305,101 +316,51 @@
       showToast('✅ Backup downloaded!');
     }
 
-    // Import backup
-    function importData() {
-      const input = document.createElement('input');
-      input.type = 'file';
-      input.accept = '.json';
-      input.onchange = async (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = async (event) => {
-          try {
-            familyData = JSON.parse(event.target.result);
-            await saveData();
-            currentMemberId = Object.keys(familyData)[0] || null;
-            renderAll();
-            showToast('✅ Data restored!');
-          } catch (err) {
-            showToast('Invalid file!', true);
-          }
-        };
-        reader.readAsText(file);
-      };
-      input.click();
-    }
-
-    // Convert image to base64
     function imageToBase64(file) {
-      return new Promise((resolve, reject) => {
+      return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
         reader.readAsDataURL(file);
       });
     }
 
-    // Handle image upload
     async function handleImageUpload(memberId, field, file) {
       if (!file) return;
       if (file.size > 2 * 1024 * 1024) {
         showToast('Image too large! Max 2MB.', true);
         return;
       }
-      try {
-        const base64 = await imageToBase64(file);
-        const member = familyData[memberId];
-        if (!member) return;
-        
-        if (field === 'profilePhoto') {
-          member.profilePhoto = base64;
-        } else if (field.startsWith('idCard_')) {
-          member.idCard = member.idCard || {};
-          member.idCard.image = base64;
-        } else if (field.startsWith('dl_')) {
-          member.drivingLicense = member.drivingLicense || {};
-          member.drivingLicense.image = base64;
-        } else if (field.startsWith('passport_')) {
-          member.passport = member.passport || {};
-          member.passport.image = base64;
-        }
-        
-        await saveData();
-        renderForm(memberId);
-        showToast('✅ Image uploaded!');
-      } catch (error) {
-        showToast('Error uploading image', true);
-      }
+      const base64 = await imageToBase64(file);
+      const member = familyData[memberId];
+      if (!member) return;
+      
+      if (field === 'profilePhoto') member.profilePhoto = base64;
+      else if (field.startsWith('idCard')) { member.idCard = member.idCard || {}; member.idCard.image = base64; }
+      else if (field.startsWith('dl')) { member.drivingLicense = member.drivingLicense || {}; member.drivingLicense.image = base64; }
+      else if (field.startsWith('passport')) { member.passport = member.passport || {}; member.passport.image = base64; }
+      
+      await saveData();
+      renderForm(memberId);
+      showToast('✅ Image uploaded!');
     }
 
-    // Trigger file input
     function triggerImageUpload(memberId, field) {
       currentUploadField = { memberId, field };
       document.getElementById('fileInput').click();
     }
 
-    // Remove image
     async function removeImage(memberId, field) {
       const member = familyData[memberId];
       if (!member) return;
-      
-      if (field === 'profilePhoto') {
-        member.profilePhoto = '';
-      } else if (field.startsWith('idCard_')) {
-        if (member.idCard) member.idCard.image = '';
-      } else if (field.startsWith('dl_')) {
-        if (member.drivingLicense) member.drivingLicense.image = '';
-      } else if (field.startsWith('passport_')) {
-        if (member.passport) member.passport.image = '';
-      }
-      
+      if (field === 'profilePhoto') member.profilePhoto = '';
+      else if (field.startsWith('idCard')) { if (member.idCard) member.idCard.image = ''; }
+      else if (field.startsWith('dl')) { if (member.drivingLicense) member.drivingLicense.image = ''; }
+      else if (field.startsWith('passport')) { if (member.passport) member.passport.image = ''; }
       await saveData();
       renderForm(memberId);
       showToast('Image removed');
     }
 
-    // Render member list
     function renderMemberList(filter = '') {
       const container = document.getElementById('memberList');
       const members = Object.entries(familyData);
@@ -415,14 +376,11 @@
 
       container.innerHTML = filtered.map(([id, data]) => {
         const initials = ((data.firstName || '')[0] + (data.lastName || '')[0]).toUpperCase() || '?';
-        const photo = data.profilePhoto;
         return `
           <div class="member-card ${id === currentMemberId ? 'active' : ''}" onclick="selectMember('${id}')">
-            <div class="avatar">
-              ${photo ? `<img src="${photo}" alt="">` : initials}
-            </div>
+            <div class="avatar">${data.profilePhoto ? `<img src="${data.profilePhoto}">` : initials}</div>
             <div class="member-info">
-              <div class="member-name">${data.firstName || 'Unknown'} ${data.lastName || ''}</div>
+              <div class="member-name">${data.firstName || '?'} ${data.lastName || ''}</div>
               <div class="member-role">${data.relationship || ''}</div>
             </div>
           </div>
@@ -430,25 +388,18 @@
       }).join('');
     }
 
-    // Select member
     function selectMember(id) {
       currentMemberId = id;
       renderMemberList(document.getElementById('searchInput').value);
       renderForm(id);
     }
 
-    // Add new member
     async function addNewMember() {
       const id = 'mem_' + Date.now();
       familyData[id] = {
-        firstName: 'New',
-        lastName: 'Member',
-        relationship: 'Self',
-        dob: '',
-        gender: 'Male',
-        email: '',
-        phones: [{ number: '', type: 'Mobile' }],
-        address: '',
+        firstName: 'New', lastName: 'Member', relationship: 'Self',
+        dob: '', gender: 'Male', email: '',
+        phones: [{ number: '', type: 'Mobile' }], address: '',
         idCard: { number: '', issueDate: '', expiryDate: '', authority: '', image: '' },
         drivingLicense: { number: '', issueDate: '', expiryDate: '', class: '', restrictions: '', state: '', image: '' },
         passport: { number: '', issueDate: '', expiryDate: '', nationality: '', image: '' },
@@ -456,11 +407,11 @@
       };
       await saveData();
       currentMemberId = id;
-      renderAll();
+      renderMemberList();
+      renderForm(id);
       showToast('➕ New member added!');
     }
 
-    // Delete member
     async function deleteMember(id) {
       if (Object.keys(familyData).length <= 1) {
         showToast('Cannot delete last member!', true);
@@ -470,11 +421,11 @@
       delete familyData[id];
       await saveData();
       currentMemberId = Object.keys(familyData)[0];
-      renderAll();
+      renderMemberList();
+      renderForm(currentMemberId);
       showToast('🗑️ Member deleted');
     }
 
-    // Add phone field
     function addPhoneField() {
       const container = document.getElementById('phonesContainer');
       const div = document.createElement('div');
@@ -489,7 +440,6 @@
       container.appendChild(div);
     }
 
-    // Render form
     function renderForm(memberId) {
       const m = familyData[memberId];
       if (!m) {
@@ -497,7 +447,7 @@
         return;
       }
 
-      const phonesHTML = (m.phones || []).map((p, i) => `
+      const phonesHTML = (m.phones || []).map(p => `
         <div class="phone-row">
           <input type="text" class="phone-num" value="${p.number || ''}" placeholder="Number">
           <select class="phone-type">
@@ -512,7 +462,7 @@
 
       const imageBox = (label, imageData, field) => `
         <div class="image-upload-box ${imageData ? 'has-image' : ''}" onclick="triggerImageUpload('${memberId}', '${field}')">
-          ${imageData ? `<img src="${imageData}" alt="${label}"><div style="position:absolute;top:5px;right:5px;background:red;color:white;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;" onclick="event.stopPropagation();removeImage('${memberId}','${field}')">✕</div>` : '<div class="placeholder">📷 Click to upload<br>'+label+'</div>'}
+          ${imageData ? `<img src="${imageData}"><button class="remove-btn" onclick="event.stopPropagation();removeImage('${memberId}','${field}')">✕</button>` : `<div class="placeholder">📷 ${label}</div>`}
         </div>
       `;
 
@@ -522,21 +472,16 @@
         <div class="section">
           <div class="section-title">👤 Personal Information</div>
           <div class="form-grid">
-            <div class="form-group">
-              <label>Profile Photo</label>
-              ${imageBox('Profile Photo', m.profilePhoto, 'profilePhoto')}
-            </div>
+            <div class="form-group"><label>Profile Photo</label>${imageBox('Profile Photo', m.profilePhoto, 'profilePhoto')}</div>
             <div class="form-group"><label>First Name</label><input type="text" id="f_firstName" value="${m.firstName || ''}"></div>
             <div class="form-group"><label>Last Name</label><input type="text" id="f_lastName" value="${m.lastName || ''}"></div>
-            <div class="form-group">
-              <label>Relationship</label>
+            <div class="form-group"><label>Relationship</label>
               <select id="f_relationship">
                 ${['Self','Spouse','Son','Daughter','Father','Mother','Brother','Sister'].map(r => `<option ${m.relationship===r?'selected':''}>${r}</option>`).join('')}
               </select>
             </div>
             <div class="form-group"><label>Date of Birth</label><input type="date" id="f_dob" value="${m.dob || ''}"></div>
-            <div class="form-group">
-              <label>Gender</label>
+            <div class="form-group"><label>Gender</label>
               <select id="f_gender">
                 <option ${m.gender==='Male'?'selected':''}>Male</option>
                 <option ${m.gender==='Female'?'selected':''}>Female</option>
@@ -559,7 +504,7 @@
             <div class="form-group"><label>Issue Date</label><input type="date" id="f_idIssue" value="${m.idCard?.issueDate || ''}"></div>
             <div class="form-group"><label>Expiry Date</label><input type="date" id="f_idExpiry" value="${m.idCard?.expiryDate || ''}"></div>
             <div class="form-group"><label>Authority</label><input type="text" id="f_idAuthority" value="${m.idCard?.authority || ''}"></div>
-            <div class="form-group">${imageBox('ID Card Image', m.idCard?.image, 'idCard_image')}</div>
+            <div class="form-group">${imageBox('ID Card', m.idCard?.image, 'idCard_image')}</div>
           </div>
         </div>
 
@@ -572,7 +517,7 @@
             <div class="form-group"><label>Class</label><input type="text" id="f_dlClass" value="${m.drivingLicense?.class || ''}"></div>
             <div class="form-group"><label>Restrictions</label><input type="text" id="f_dlRestrictions" value="${m.drivingLicense?.restrictions || ''}"></div>
             <div class="form-group"><label>State</label><input type="text" id="f_dlState" value="${m.drivingLicense?.state || ''}"></div>
-            <div class="form-group">${imageBox('License Image', m.drivingLicense?.image, 'dl_image')}</div>
+            <div class="form-group">${imageBox('License', m.drivingLicense?.image, 'dl_image')}</div>
           </div>
         </div>
 
@@ -583,7 +528,7 @@
             <div class="form-group"><label>Issue Date</label><input type="date" id="f_passportIssue" value="${m.passport?.issueDate || ''}"></div>
             <div class="form-group"><label>Expiry Date</label><input type="date" id="f_passportExpiry" value="${m.passport?.expiryDate || ''}"></div>
             <div class="form-group"><label>Nationality</label><input type="text" id="f_passportNationality" value="${m.passport?.nationality || ''}"></div>
-            <div class="form-group">${imageBox('Passport Image', m.passport?.image, 'passport_image')}</div>
+            <div class="form-group">${imageBox('Passport', m.passport?.image, 'passport_image')}</div>
           </div>
         </div>
 
@@ -594,7 +539,6 @@
       `;
     }
 
-    // Save member
     async function saveMember(memberId) {
       const m = familyData[memberId];
       if (!m) return;
@@ -615,42 +559,14 @@
       m.email = document.getElementById('f_email')?.value || '';
       m.phones = phones.length > 0 ? phones : [{ number: '', type: 'Mobile' }];
       m.address = document.getElementById('f_address')?.value || '';
-      m.idCard = {
-        ...m.idCard,
-        number: document.getElementById('f_idNumber')?.value || '',
-        issueDate: document.getElementById('f_idIssue')?.value || '',
-        expiryDate: document.getElementById('f_idExpiry')?.value || '',
-        authority: document.getElementById('f_idAuthority')?.value || ''
-      };
-      m.drivingLicense = {
-        ...m.drivingLicense,
-        number: document.getElementById('f_dlNumber')?.value || '',
-        issueDate: document.getElementById('f_dlIssue')?.value || '',
-        expiryDate: document.getElementById('f_dlExpiry')?.value || '',
-        class: document.getElementById('f_dlClass')?.value || '',
-        restrictions: document.getElementById('f_dlRestrictions')?.value || '',
-        state: document.getElementById('f_dlState')?.value || ''
-      };
-      m.passport = {
-        ...m.passport,
-        number: document.getElementById('f_passportNumber')?.value || '',
-        issueDate: document.getElementById('f_passportIssue')?.value || '',
-        expiryDate: document.getElementById('f_passportExpiry')?.value || '',
-        nationality: document.getElementById('f_passportNationality')?.value || ''
-      };
+      m.idCard = { ...m.idCard, number: document.getElementById('f_idNumber')?.value || '', issueDate: document.getElementById('f_idIssue')?.value || '', expiryDate: document.getElementById('f_idExpiry')?.value || '', authority: document.getElementById('f_idAuthority')?.value || '' };
+      m.drivingLicense = { ...m.drivingLicense, number: document.getElementById('f_dlNumber')?.value || '', issueDate: document.getElementById('f_dlIssue')?.value || '', expiryDate: document.getElementById('f_dlExpiry')?.value || '', class: document.getElementById('f_dlClass')?.value || '', restrictions: document.getElementById('f_dlRestrictions')?.value || '', state: document.getElementById('f_dlState')?.value || '' };
+      m.passport = { ...m.passport, number: document.getElementById('f_passportNumber')?.value || '', issueDate: document.getElementById('f_passportIssue')?.value || '', expiryDate: document.getElementById('f_passportExpiry')?.value || '', nationality: document.getElementById('f_passportNationality')?.value || '' };
 
       await saveData();
       renderMemberList(document.getElementById('searchInput').value);
     }
 
-    function renderAll() {
-      renderMemberList(document.getElementById('searchInput')?.value || '');
-      if (currentMemberId && familyData[currentMemberId]) {
-        renderForm(currentMemberId);
-      }
-    }
-
-    // File input handler
     document.getElementById('fileInput').addEventListener('change', async (e) => {
       const file = e.target.files[0];
       if (!file || !currentUploadField) return;
@@ -659,7 +575,6 @@
       e.target.value = '';
     });
 
-    // Search
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('searchInput').addEventListener('input', (e) => {
         renderMemberList(e.target.value);

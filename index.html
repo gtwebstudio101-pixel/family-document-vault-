@@ -1,586 +1,1191 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'%3E%3Cpath fill='%23e8392f' d='M128 160H384V288H128V160zM512 192c0-35.3-28.7-64-64-64H128c-35.3 0-64 28.7-64 64v96H32c-17.7 0-32 14.3-32 32v64c0 17.7 14.3 32 32 32H64v16c0 26.5 21.5 48 48 48H464c26.5 0 48-21.5 48-48V416h32c17.7 0 32-14.3 32-32V320c0-17.7-14.3-32-32-32H512V192zM144 448c-8.8 0-16-7.2-16-16s7.2-16 16-16s16 7.2 16 16s-7.2 16-16 16zm288 0c-8.8 0-16-7.2-16-16s7.2-16 16-16s16 7.2 16 16s-7.2 16-16 16z'/%3E%3C/svg%3E">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Family Document Vault</title>
+  <title>In The Grooves Car Detailing | Car Detailing Services</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --accent: #38bdf8;
-      --text: #e2e8f0;
-      --text2: #94a3b8;
-      --border: rgba(255,255,255,0.1);
-      --danger: #ef4444;
-      --success: #10b981;
-      --primary: #3b82f6;
+    :root{
+      --bg-dark:      #121212;
+      --bg-darker:    #0d0d0d;
+      --bg-card:      #1c1c1c;
+      --red:          #e8392f;
+      --red-dark:     #c92f26;
+      --white:        #ffffff;
+      --text-muted:   #9a9a9a;
+      --text-light:   #cfcfcf;
+      --border-soft:  rgba(255,255,255,0.08);
+      --font-display: 'Saira Condensed', sans-serif;
+      --font-body:    'Inter', sans-serif;
     }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
-      background: linear-gradient(135deg, #020617, #0f172a, #1e293b);
-      min-height: 100vh;
-      color: var(--text);
+    *{box-sizing:border-box;}
+    body{background:var(--bg-dark);color:var(--text-light);font-family:var(--font-body);overflow-x:hidden;}
+    a{text-decoration:none;}
+    h1,h2,h3,h4,h5,h6{font-family:var(--font-display);color:var(--white);text-transform:uppercase;letter-spacing:.5px;}
+    .section-title{font-size:2.4rem;font-weight:800;line-height:1.15;margin-bottom:1rem;}
+    .section-text{color:var(--text-muted);font-size:1rem;line-height:1.75;}
+    .eyebrow{color:var(--red);font-weight:700;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin-bottom:.75rem;}
+
+    .btn-cta{background:var(--red);color:var(--white);border:none;font-weight:600;padding:.8rem 1.8rem;border-radius:6px;text-transform:uppercase;font-size:.85rem;letter-spacing:.5px;transition:.25s;}
+    .btn-cta:hover{background:var(--red-dark);color:var(--white);transform:translateY(-2px);}
+    .btn-outline-cta{background:transparent;border:1px solid var(--border-soft);color:var(--white);font-weight:600;padding:.8rem 1.8rem;border-radius:6px;text-transform:uppercase;font-size:.85rem;letter-spacing:.5px;transition:.25s;}
+    .btn-outline-cta:hover{background:rgba(255,255,255,0.08);color:var(--white);}
+
+    .main-nav {
+      background: transparent !important;
+      padding: 1rem 0;
+      transition: background .35s ease, padding .35s ease, box-shadow .35s ease;
+      border-bottom: 1px solid transparent;
     }
-    .navbar {
-      background: rgba(15,23,42,0.95);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
-      padding: 0.8rem 2rem;
-      position: sticky;
-      top: 0;
-      z-index: 100;
+    .main-nav.nav-scrolled {
+      background: rgba(18, 18, 18, 0.95) !important;
+      backdrop-filter: blur(20px) !important;
+      -webkit-backdrop-filter: blur(20px) !important;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.3) !important;
+      padding: 0.6rem 0 !important;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .main-nav .container{
+      display:flex !important;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .logo{
+      font-family:var(--font-display);
+      font-weight:800;
+      font-size:1.4rem;
+      color:var(--white);
+      text-transform:uppercase;
+      letter-spacing:1px;
+      white-space:normal;
+      line-height:1.15;
+      max-width:160px;
+      order:1;
+      flex-shrink:1;
+    }
+    .logo span{color:var(--red);display:block;font-size:.65em;}
+    .nav-link{color:var(--text-light) !important;font-weight:600;font-size:.85rem;padding:.5rem .8rem !important;text-transform:capitalize;transition:.2s;}
+    .nav-link:hover,.nav-link.active{color:var(--red) !important;}
+
+    .header-right{
+      display:flex !important;
+      align-items:center;
+      gap:8px;
+      margin-left:auto !important;
+      flex-shrink:0;
+      order:2;
+    }
+    .header-phone{
+      display:flex;
+      align-items:center;
+      gap:6px;
+      color:var(--white);
+      font-weight:600;
+      font-size:.8rem;
+      transition:.2s;
+      padding:5px 10px;
+      border-radius:6px;
+      border:1px solid rgba(255,255,255,0.15);
+      flex-shrink:0;
+    }
+    .header-phone:hover{border-color:var(--red);color:var(--red);}
+    .header-phone i{color:var(--red);font-size:1rem;}
+    .header-phone .phone-number{display:inline;}
+    .header-right .btn-cta{padding:.5rem 1.2rem;font-size:.75rem;flex-shrink:0;}
+    .navbar-toggler{border:1px solid rgba(255,255,255,0.2);padding:6px 10px;}
+    .navbar-toggler:hover{border-color:var(--red);}
+    .navbar-toggler-icon{
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.8)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+    .navbar-collapse{
+      order:3;
+      flex-basis:100%;
+    }
+
+    @media (max-width:991px){
+      .header-phone{border:none;padding:6px 8px;}
+      .header-phone .phone-number{display:none;}
+      .header-phone i{font-size:1.5rem;}
+      .header-right .btn-cta{display:none !important;}
+      .logo{font-size:1rem;max-width:130px;}
+    }
+    @media (min-width:992px){
+      .header-phone .phone-number{display:inline;}
+      .header-right .btn-cta{display:inline-block !important;}
+    }
+
+    .hero{
+      position:relative;
+      padding:6rem 0 5rem;
+      background: 
+        radial-gradient(circle at 80% 20%, rgba(232,57,47,.12), transparent 45%),
+        url('https://github.com/gtwebstudio101-pixel/-In-The-Grooves-Car-Detailing/blob/main/car%20detailing%20website%20img/main%20hero%20bg%20img%20.png?raw=true') center/cover no-repeat;
+      overflow:hidden;
+      min-height:90vh;
+      display:flex;
+      align-items:center;
+      margin:0;
+    }
+    .hero::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:0;}
+    .hero .container{position:relative;z-index:1;}
+    .hero-title{font-size:3.8rem;font-weight:800;line-height:1.1;margin-bottom:1.25rem;}
+    .hero-text{color:var(--text-light);font-size:1.1rem;max-width:520px;line-height:1.75;}
+    .hero .btn-group{margin-top:1.5rem;}
+
+    .stats-bar{
+      background:var(--red);
+      padding:1.4rem 0;
+      margin:0;
+    }
+    .stat-item{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      border-right:1px solid rgba(255,255,255,.2);
+      padding:.2rem 0;
+    }
+    .stat-item:last-child{border-right:none;}
+    .stat-num{
+      font-family:var(--font-display);
+      font-weight:800;
+      font-size:2.2rem;
+      color:rgba(255,255,255,.25);
+      line-height:1;
+    }
+    .stat-label{
+      color:var(--white);
+      font-weight:600;
+      font-size:.75rem;
+      text-transform:uppercase;
+      margin-top:.3rem;
+      letter-spacing:.5px;
+      text-align:center;
+      line-height:1.2;
+    }
+
+    .section-about{
+      padding:5rem 0 6rem 0;
+      background:var(--bg-dark);
+      margin:0;
+    }
+    .about-img-grid{position:relative;display:grid;grid-template-columns:1.4fr 1fr;gap:1rem;}
+    .about-img-grid img{width:100%;height:380px;object-fit:cover;border-radius:10px;}
+    .audience-badge{position:absolute;top:-1.5rem;left:-1.5rem;background:var(--bg-card);border:1px solid var(--border-soft);padding:1rem 1.4rem;border-radius:10px;display:flex;flex-direction:column;}
+    .audience-badge .num{color:var(--red);font-family:var(--font-display);font-weight:800;font-size:1.5rem;}
+    .audience-badge .label{color:var(--text-muted);font-size:.78rem;}
+    .check-list{list-style:none;padding:0;margin:0;}
+    .check-list li{color:var(--text-light);font-size:.92rem;margin-bottom:.7rem;}
+    .check-list li i{color:var(--red);margin-right:8px;}
+    .exp-badge{background:var(--red);border-radius:10px;padding:1.5rem;display:flex;flex-direction:column;height:100%;justify-content:center;align-items:center;text-align:center;}
+    .exp-badge .num{font-family:var(--font-display);font-weight:800;font-size:2.6rem;color:var(--white);line-height:1;}
+    .exp-badge .label{color:rgba(255,255,255,.85);font-size:.85rem;margin-top:.4rem;}
+
+    .section-services-pricing{padding:6rem 0;background:var(--bg-dark);margin:0;}
+    .service-price-card{background:var(--bg-card);border:1px solid var(--border-soft);border-radius:14px;padding:2.4rem;height:100%;transition:.25s;text-align:center;}
+    .service-price-card:hover{transform:translateY(-6px);border-color:var(--red);}
+    .service-price-card i{font-size:2.6rem;color:var(--red);margin-bottom:1.2rem;display:block;}
+    .service-price-card h5{font-size:1.4rem;margin-bottom:.5rem;}
+    .service-price-card .price-tag{font-family:var(--font-display);font-weight:800;font-size:2.8rem;color:var(--red);margin:.5rem 0;}
+    .service-price-card .price-tag .currency{font-size:1.2rem;vertical-align:top;}
+    .service-price-card .price-tag .per{font-size:.9rem;color:var(--text-muted);font-family:var(--font-body);font-weight:400;text-transform:none;}
+    .service-price-card p{color:var(--text-muted);font-size:.9rem;line-height:1.7;margin-bottom:1.2rem;}
+    .service-price-card .feature-list{list-style:none;padding:0;margin:0 0 1.8rem 0;text-align:left;}
+    .service-price-card .feature-list li{color:var(--text-light);font-size:.9rem;margin-bottom:.6rem;}
+    .service-price-card .feature-list li i{color:var(--red);font-size:.8rem;margin-right:8px;display:inline;}
+    .service-price-card.featured{background:var(--red);border-color:var(--red);transform:scale(1.04);}
+    .service-price-card.featured h5,.service-price-card.featured i,.service-price-card.featured .price-tag{color:var(--white);}
+    .service-price-card.featured .price-tag .per{color:rgba(255,255,255,.7);}
+    .service-price-card.featured p{color:rgba(255,255,255,.85);}
+    .service-price-card.featured .feature-list li{color:var(--white);}
+    .service-price-card.featured .feature-list li i{color:var(--white);}
+    .service-price-card.featured .btn-cta{background:var(--white);color:var(--red);}
+    .service-price-card.featured .btn-cta:hover{background:rgba(255,255,255,.9);}
+    .service-price-card .btn-cta{width:100%;}
+
+    .section-testimonials{padding:6rem 0;background:var(--bg-darker);margin:0;}
+    .avatar-stack{display:flex;}
+    .avatar-stack img{width:42px;height:42px;border-radius:50%;border:2px solid var(--bg-darker);object-fit:cover;margin-left:-12px;}
+    .avatar-stack img:first-child{margin-left:0;}
+    .avatar-more{width:42px;height:42px;border-radius:50%;background:var(--red);color:var(--white);display:flex;align-items:center;justify-content:center;margin-left:-12px;font-weight:700;border:2px solid var(--bg-darker);}
+    .testimonial-card{background:var(--bg-card);border:1px solid var(--border-soft);border-radius:12px;padding:2rem;height:100%;}
+    .stars i{color:var(--red);font-size:.85rem;margin-right:2px;}
+    .quote-icon{color:var(--border-soft);font-size:1.6rem;}
+    .testimonial-card p{color:var(--text-light);font-size:.92rem;line-height:1.7;margin:1.2rem 0 0;}
+    .reviewer-avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;}
+
+    .testimonials-track{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;gap:1rem;padding-bottom:.5rem;margin:0 -0.75rem;padding-left:0.75rem;padding-right:0.75rem;}
+    .testimonials-track::-webkit-scrollbar{display:none;}
+    .testimonials-track .testimonial-col{flex:0 0 86%;max-width:86%;scroll-snap-align:center;}
+    .scroll-dots{display:flex;justify-content:center;gap:8px;margin-top:1.25rem;}
+    .scroll-dots .dot{width:7px;height:7px;border-radius:50%;background:var(--border-soft);border:1px dotted rgba(255,255,255,.25);transition:.25s;}
+    .scroll-dots .dot.active{background:var(--red);border-color:var(--red);width:20px;border-radius:4px;}
+    @media (min-width:768px){.testimonials-track .testimonial-col{flex:0 0 32%;max-width:32%;}}
+    @media (min-width:992px){.testimonials-track .testimonial-col{flex:0 0 31%;max-width:31%;}}
+
+    .section-location{padding:5rem 0;background:var(--bg-dark);border-top:1px solid var(--border-soft);border-bottom:1px solid var(--border-soft);margin:0;}
+    .section-location .map-container{border-radius:14px;overflow:hidden;border:1px solid var(--border-soft);height:320px;}
+    .section-location .map-container iframe{width:100%;height:100%;border:none;}
+    .location-badge{display:inline-flex;align-items:center;gap:12px;background:var(--red);color:var(--white);padding:.6rem 1.8rem;border-radius:50px;font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:1px;margin-top:1rem;}
+    .location-badge i{font-size:1.2rem;}
+
+    .section-quote{position:relative;padding:5rem 0;background:linear-gradient(100deg, rgba(10,10,10,.92), rgba(20,20,20,.7)),url('https://images.unsplash.com/photo-1636763086471-9f29bc34ab9e?q=80&w=1472&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center/cover no-repeat;margin:0;}
+    .section-quote .quote-form input,.section-quote .quote-form select,.section-quote .quote-form textarea{background:var(--bg-card);border:1px solid var(--border-soft);color:var(--white);padding:.9rem 1.2rem;border-radius:6px;width:100%;font-size:.9rem;transition:.3s;}
+    .section-quote .quote-form input::placeholder,.section-quote .quote-form textarea::placeholder{color:var(--text-muted);}
+    .section-quote .quote-form input:focus,.section-quote .quote-form select:focus,.section-quote .quote-form textarea:focus{outline:2px solid var(--red);border-color:var(--red);}
+    .section-quote .quote-form select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%239a9a9a' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;cursor:pointer;}
+    .section-quote .quote-form select option{background:var(--bg-card);color:var(--white);}
+    .text-light-50{color:rgba(255,255,255,.65) !important;}
+
+    #formMessageBox.success {
+      background: rgba(40, 167, 69, 0.2);
+      border: 1px solid #28a745;
+      color: #28a745;
+    }
+    #formMessageBox.error {
+      background: rgba(220, 53, 69, 0.2);
+      border: 1px solid #dc3545;
+      color: #dc3545;
+    }
+
+    .calendar-trigger {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 0.9rem 1.2rem;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: 0.3s;
+      width: 100%;
+    }
+    .calendar-trigger:hover {
+      border-color: var(--red);
+      background: rgba(232, 57, 47, 0.05);
+    }
+    .calendar-trigger i {
+      color: var(--red);
+      font-size: 1.2rem;
+    }
+    .calendar-trigger .selected-info {
+      color: var(--white);
+      font-weight: 500;
+      margin-left: auto;
+    }
+
+    .calendar-modal .modal-content {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+    }
+    .calendar-modal .modal-header {
+      border-bottom: 1px solid var(--border-soft);
+      padding: 1.2rem 1.5rem;
+    }
+    .calendar-modal .modal-header .btn-close {
+      filter: invert(1);
+      opacity: 0.6;
+    }
+    .calendar-modal .modal-header .btn-close:hover {
+      opacity: 1;
+    }
+    .calendar-modal .modal-body {
+      padding: 1.5rem;
+    }
+    .calendar-modal .modal-footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 1rem 1.5rem;
+    }
+    .calendar-modal .calendar-wrapper {
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+    }
+    .calendar-modal .calendar-wrapper .calendar-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
+      margin-bottom: 1.5rem;
     }
-    .logo { font-size: 1.3rem; font-weight: 700; color: var(--accent); }
-    .btn {
-      padding: 0.5rem 1rem;
-      border: none;
-      border-radius: 0.5rem;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.8rem;
-      transition: 0.2s;
-    }
-    .btn-primary { background: var(--primary); color: white; }
-    .btn-primary:hover { background: #2563eb; }
-    .btn-success { background: var(--success); color: white; }
-    .btn-success:hover { background: #059669; }
-    .btn-danger { background: var(--danger); color: white; }
-    .btn-danger:hover { background: #dc2626; }
-    .main-container {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 1.5rem;
-      display: grid;
-      grid-template-columns: 320px 1fr;
-      gap: 1.5rem;
-    }
-    @media (max-width: 900px) {
-      .main-container { grid-template-columns: 1fr; }
-      .navbar { padding: 0.6rem 1rem; }
-    }
-    .sidebar {
-      background: var(--card);
-      border-radius: 1rem;
-      padding: 1.2rem;
-      border: 1px solid var(--border);
-      position: sticky;
-      top: 85px;
-      height: fit-content;
-    }
-    .search-box {
-      width: 100%;
-      padding: 0.7rem 1rem;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border);
-      border-radius: 0.6rem;
-      color: white;
-      font-size: 0.9rem;
-      margin-bottom: 1rem;
-      outline: none;
-    }
-    .search-box:focus { border-color: var(--accent); }
-    .member-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      max-height: 55vh;
-      overflow-y: auto;
-    }
-    .member-card {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      padding: 0.7rem;
-      background: rgba(255,255,255,0.03);
-      border-radius: 0.7rem;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: 0.2s;
-    }
-    .member-card:hover { background: rgba(56,189,248,0.1); }
-    .member-card.active { background: rgba(56,189,248,0.2); border-color: var(--accent); }
-    .avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary), #1d4ed8);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .calendar-modal .calendar-wrapper .calendar-header h6 {
+      margin: 0;
+      font-size: 1.2rem;
       font-weight: 700;
-      flex-shrink: 0;
-      overflow: hidden;
+      color: var(--white);
     }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .member-info { flex: 1; min-width: 0; }
-    .member-name { font-weight: 600; font-size: 0.9rem; }
-    .member-role { font-size: 0.7rem; color: var(--text2); }
-    .content {
-      background: var(--card);
-      border-radius: 1rem;
-      padding: 1.5rem;
-      border: 1px solid var(--border);
-      overflow-y: auto;
-      max-height: calc(100vh - 100px);
-      position: sticky;
-      top: 85px;
-    }
-    .section {
-      background: rgba(255,255,255,0.02);
-      border-radius: 0.8rem;
-      padding: 1.2rem;
-      border: 1px solid var(--border);
-      margin-bottom: 1.2rem;
-    }
-    .section-title { font-size: 1rem; font-weight: 600; color: var(--accent); margin-bottom: 1rem; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem; }
-    .form-group { display: flex; flex-direction: column; gap: 0.2rem; }
-    .form-group.full-width { grid-column: 1 / -1; }
-    .form-group label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      color: var(--text2);
-      font-weight: 600;
-    }
-    .form-group input, .form-group select {
-      padding: 0.6rem 0.8rem;
+    .calendar-modal .calendar-wrapper .calendar-header button {
       background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border);
-      border-radius: 0.5rem;
-      color: white;
-      font-size: 0.85rem;
-      outline: none;
-      font-family: inherit;
+      border: 1px solid var(--border-soft);
+      color: var(--white);
+      padding: 0.4rem 1rem;
+      border-radius: 6px;
+      transition: 0.2s;
+      font-size: 0.9rem;
     }
-    .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
-    .image-upload-box {
-      border: 2px dashed rgba(255,255,255,0.2);
-      border-radius: 0.5rem;
-      padding: 0.8rem;
-      text-align: center;
-      cursor: pointer;
-      min-height: 80px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(0,0,0,0.2);
-      position: relative;
+    .calendar-modal .calendar-wrapper .calendar-header button:hover {
+      border-color: var(--red);
+      color: var(--red);
     }
-    .image-upload-box:hover { border-color: var(--accent); }
-    .image-upload-box img { max-width: 100%; max-height: 150px; border-radius: 0.3rem; }
-    .image-upload-box .placeholder { color: var(--text2); font-size: 0.75rem; }
-    .image-upload-box .remove-btn {
-      position: absolute;
-      top: 5px;
-      right: 5px;
-      background: var(--danger);
-      color: white;
-      border: none;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 12px;
-      display: none;
+    .calendar-modal .calendar-wrapper table {
+      width: 100%;
+      border-collapse: collapse;
     }
-    .image-upload-box.has-image .remove-btn { display: flex; align-items: center; justify-content: center; }
-    .image-upload-box.has-image .placeholder { display: none; }
-    .phone-row { display: flex; gap: 0.4rem; margin-bottom: 0.4rem; align-items: center; }
-    .phone-row input { flex: 1; }
-    .phone-row select { width: 100px; flex-shrink: 0; }
-    .btn-sm { padding: 0.3rem 0.6rem; font-size: 0.75rem; border-radius: 0.4rem; }
-    .action-buttons { display: flex; gap: 0.8rem; margin-top: 1.5rem; flex-wrap: wrap; }
-    .empty-state { text-align: center; padding: 3rem; color: var(--text2); }
-    .toast {
-      position: fixed;
-      bottom: 1.5rem;
-      right: 1.5rem;
-      background: var(--success);
-      color: white;
-      padding: 0.8rem 1.5rem;
-      border-radius: 0.6rem;
+    .calendar-modal .calendar-wrapper th {
+      color: var(--text-muted);
       font-weight: 600;
-      z-index: 999;
-      opacity: 0;
-      transition: 0.3s;
-      pointer-events: none;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.7rem 0;
+      text-align: center;
     }
-    .toast.show { opacity: 1; }
-    .toast.error { background: var(--danger); }
+    .calendar-modal .calendar-wrapper td {
+      text-align: center;
+      padding: 0.4rem 0;
+    }
+    .calendar-modal .calendar-wrapper .day-cell {
+      display: inline-block;
+      width: 42px;
+      height: 42px;
+      line-height: 42px;
+      border-radius: 50%;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+      color: var(--text-light);
+    }
+    .calendar-modal .calendar-wrapper .day-cell:hover:not(.empty):not(.disabled) {
+      background: rgba(232, 57, 47, 0.2);
+      color: var(--white);
+    }
+    .calendar-modal .calendar-wrapper .day-cell.selected {
+      background: var(--red);
+      color: var(--white);
+    }
+    .calendar-modal .calendar-wrapper .day-cell.disabled {
+      color: var(--text-muted);
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .calendar-modal .calendar-wrapper .day-cell.empty {
+      cursor: default;
+    }
+    .calendar-modal .calendar-wrapper .day-cell.today {
+      border: 2px solid var(--red);
+    }
+    .calendar-modal .time-slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-soft);
+    }
+    .calendar-modal .time-slots .time-slot {
+      padding: 0.5rem 1.2rem;
+      background: var(--bg-darker);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: 0.2s;
+      font-weight: 500;
+    }
+    .calendar-modal .time-slots .time-slot:hover:not(.booked) {
+      border-color: var(--red);
+      color: var(--white);
+      background: rgba(232, 57, 47, 0.15);
+    }
+    .calendar-modal .time-slots .time-slot.selected {
+      background: var(--red);
+      border-color: var(--red);
+      color: var(--white);
+    }
+    .calendar-modal .time-slots .time-slot.booked {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+    .calendar-modal .calendar-label {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      display: block;
+    }
+
+    .site-footer{background:var(--bg-darker);border-top:1px solid var(--border-soft);margin:0;}
+    .footer-logo{display:inline-block;margin-bottom:1rem;font-size:1.4rem;}
+    .footer-text{color:var(--text-muted);font-size:.9rem;line-height:1.7;max-width:320px;}
+    .footer-heading{color:var(--white);font-size:1rem;font-weight:700;margin-bottom:1.2rem;position:relative;padding-bottom:.6rem;}
+    .footer-heading::after{content:"";position:absolute;left:0;bottom:0;width:30px;height:2px;background:var(--red);}
+    .footer-links{list-style:none;padding:0;margin:0;}
+    .footer-links li{margin-bottom:.7rem;}
+    .footer-links a{color:var(--text-muted);font-size:.88rem;transition:.2s;}
+    .footer-links a i{color:var(--red);font-size:.7rem;margin-right:8px;}
+    .footer-links a:hover{color:var(--white);}
+    .footer-contact{list-style:none;padding:0;margin:0;}
+    .footer-contact li{display:flex;gap:.8rem;margin-bottom:1.1rem;color:var(--text-muted);font-size:.85rem;}
+    .footer-contact li i{color:var(--red);font-size:1.1rem;margin-top:3px;}
+    .footer-contact a{color:var(--white);font-weight:600;}
+    .footer-bottom{border-top:1px solid var(--border-soft);color:var(--text-muted);font-size:.85rem;}
+    .footer-bottom a{color:var(--text-muted);}
+    .footer-bottom a:hover{color:var(--red);}
+
+    @media (max-width:991px){
+      .hero{min-height:auto;}
+      .hero-title{font-size:2.6rem;}
+      .section-title{font-size:1.9rem;}
+      .audience-badge,.hero-float-card{position:static;margin-top:1rem;display:inline-flex;}
+      .service-price-card.featured{transform:scale(1);}
+      .section-location .map-container{height:240px;}
+    }
+    @media (max-width:767px){
+      .hero{padding:4rem 0 3rem;}
+      .hero-title{font-size:2.2rem;}
+      .stats-bar{padding:1rem 0;}
+      .stat-num{font-size:1.6rem;}
+      .stat-label{font-size:.6rem;}
+      .stat-item{border-right:none;margin-bottom:.5rem;}
+      .stat-item:last-child{margin-bottom:0;}
+      .about-img-grid{grid-template-columns:1fr;}
+      .about-img-grid img{height:240px;}
+      .section-about{padding:3rem 0 4rem 0;}
+      .section-location .map-container{height:200px;}
+      .calendar-modal .calendar-wrapper .day-cell { width: 36px; height: 36px; line-height: 36px; font-size: 0.8rem; }
+    }
+    a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px;}
+    @media (prefers-reduced-motion: reduce){*{transition:none !important;}}
+
+    section, header, .stats-bar, .feature-strip, .section-about, .section-services-pricing, .section-testimonials, .section-location, .section-quote {
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+    }
+
+    html{scroll-behavior:smooth;}
+    ::-webkit-scrollbar{width:6px;}
+    ::-webkit-scrollbar-track{background:#0d0d0d;}
+    ::-webkit-scrollbar-thumb{background:#e8392f;border-radius:3px;}
+
+    .img-reveal{position:relative;overflow:hidden;display:block;}
+    .img-reveal::before{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:#e8392f;z-index:5;transform:translateX(0);transition:transform 1.2s cubic-bezier(0.77,0,0.175,1);}
+    .img-reveal.revealed::before{transform:translateX(100%);}
+    .img-reveal img{transform:scale(1.2);transition:transform 1.4s cubic-bezier(0.77,0,0.175,1);}
+    .img-reveal.revealed img{transform:scale(1);}
+
+    .reveal-up{opacity:0;transform:translateY(40px);transition:opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);}
+    .reveal-up.visible{opacity:1;transform:translateY(0);}
+    .reveal-left{opacity:0;transform:translateX(-50px);transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);}
+    .reveal-left.visible{opacity:1;transform:translateX(0);}
+    .reveal-right{opacity:0;transform:translateX(50px);transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);}
+    .reveal-right.visible{opacity:1;transform:translateX(0);}
+    .reveal-scale{opacity:0;transform:scale(0.9);transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);}
+    .reveal-scale.visible{opacity:1;transform:scale(1);}
+
+    .hero-load{opacity:0;transform:translateY(30px);}
+    .hero-load.animated{animation:heroFadeIn 0.9s cubic-bezier(0.16,1,0.3,1) forwards;}
+    .hero-load.delay-1.animated{animation-delay:0.2s;}
+    .hero-load.delay-2.animated{animation-delay:0.4s;}
+    .hero-load.delay-3.animated{animation-delay:0.6s;}
+    @keyframes heroFadeIn{to{opacity:1;transform:translateY(0);}}
+
+    .hover-lift{transition:transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s cubic-bezier(0.16,1,0.3,1);}
+    .hover-lift:hover{transform:translateY(-10px);box-shadow:0 20px 40px rgba(0,0,0,0.3), 0 0 20px rgba(232,57,47,0.08);}
+    .btn-magnetic{transition:transform 0.2s ease, background 0.25s ease;}
+    .btn-magnetic:hover{transform:translateY(-2px);}
+    .btn-ripple{position:relative;overflow:hidden;}
+    .btn-ripple::after{content:'';position:absolute;width:100%;height:100%;top:0;left:0;background:radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);transform:scale(0);opacity:0;transition:transform 0.4s, opacity 0.4s;}
+    .btn-ripple:active::after{transform:scale(2.5);opacity:1;transition:0s;}
+    .icon-spin-hover:hover i{animation:iconSpin 0.5s ease;}
+    @keyframes iconSpin{0%{transform:rotate(0deg) scale(1);}50%{transform:rotate(180deg) scale(1.2);}100%{transform:rotate(360deg) scale(1);}}
+    .social-hover{transition:transform 0.3s ease, background 0.3s ease;}
+    .social-hover:hover{transform:translateY(-4px) rotate(8deg);background:#e8392f !important;}
+    .footer-link-hover{position:relative;display:inline-block;}
+    .footer-link-hover::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:#e8392f;transition:width 0.3s ease;}
+    .footer-link-hover:hover::after{width:100%;}
+    .nav-underline{position:relative;}
+    .nav-underline::after{content:'';position:absolute;bottom:-2px;left:50%;width:0;height:2px;background:#e8392f;transition:width 0.3s cubic-bezier(0.16,1,0.3,1), left 0.3s cubic-bezier(0.16,1,0.3,1);}
+    .nav-underline:hover::after,.nav-underline.active::after{width:100%;left:0;}
+    .float-slow{animation:floatSlow 6s ease-in-out infinite;}
+    @keyframes floatSlow{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+    .pulse-glow{animation:pulseGlow 2.5s ease-in-out infinite;}
+    @keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(232,57,47,0.3);}50%{box-shadow:0 0 25px 8px rgba(232,57,47,0.15);}}
+    .shimmer{position:relative;overflow:hidden;}
+    .shimmer::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);animation:shimmerMove 3s infinite;}
+    @keyframes shimmerMove{0%{left:-100%;}100%{left:100%;}}
+    .scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg, #e8392f, #ff6b6b);z-index:10000;width:0%;transition:width 0.1s linear;}
+    .loading-screen{position:fixed;inset:0;background:#0d0d0d;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity 0.5s ease, visibility 0.5s ease;}
+    .loading-screen.done{opacity:0;visibility:hidden;}
+    .loader-ring{width:50px;height:50px;border:3px solid rgba(232,57,47,0.2);border-top-color:#e8392f;border-radius:50%;animation:spin 0.8s linear infinite;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+    .loader-text{margin-top:1rem;font-family:'Saira Condensed', sans-serif;font-size:1.1rem;color:#fff;letter-spacing:3px;text-transform:uppercase;text-align:center;padding:0 1.5rem;}
+    .scroll-indicator{position:absolute;bottom:1.2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;animation:fadeInUp 1s ease 1s both;}
+    .scroll-indicator span{font-size:0.65rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.4);}
+    .scroll-indicator .mouse{width:22px;height:34px;border:2px solid rgba(255,255,255,0.25);border-radius:11px;position:relative;}
+    .scroll-indicator .mouse::after{content:'';position:absolute;width:3px;height:6px;background:#e8392f;border-radius:2px;left:50%;top:5px;transform:translateX(-50%);animation:scrollWheel 1.5s ease-in-out infinite;}
+    @keyframes scrollWheel{0%{top:5px;opacity:1;}100%{top:16px;opacity:0;}}
+    @keyframes fadeInUp{from{opacity:0;transform:translateX(-50%) translateY(20px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+    .tilt-card{transform-style:preserve-3d;transition:transform 0.1s ease-out;}
+    .star-pop i{display:inline-block;opacity:0;transform:scale(0);}
+    .star-pop.visible i:nth-child(1){animation:starPopIn 0.3s 0.0s cubic-bezier(0.68,-0.55,0.265,1.55) forwards;}
+    .star-pop.visible i:nth-child(2){animation:starPopIn 0.3s 0.1s cubic-bezier(0.68,-0.55,0.265,1.55) forwards;}
+    .star-pop.visible i:nth-child(3){animation:starPopIn 0.3s 0.2s cubic-bezier(0.68,-0.55,0.265,1.55) forwards;}
+    .star-pop.visible i:nth-child(4){animation:starPopIn 0.3s 0.3s cubic-bezier(0.68,-0.55,0.265,1.55) forwards;}
+    .star-pop.visible i:nth-child(5){animation:starPopIn 0.3s 0.4s cubic-bezier(0.68,-0.55,0.265,1.55) forwards;}
+    @keyframes starPopIn{to{opacity:1;transform:scale(1);}}
+    .badge-bounce{animation:badgeBounce 0.7s cubic-bezier(0.68,-0.55,0.265,1.55) forwards;}
+    @keyframes badgeBounce{0%{transform:scale(0);}60%{transform:scale(1.15);}100%{transform:scale(1);}}
+    #particles-canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;}
+    @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}}
   </style>
 </head>
 <body>
+<div class="loading-screen">
+  <div class="loader-ring"></div>
+  <div class="loader-text">IN THE GROOVES CAR DETAILING</div>
+</div>
 
-  <nav class="navbar">
-    <div class="logo">🏛️ FamilyDocumentVault</div>
-    <div>
-      <button class="btn btn-success" onclick="exportData()">💾 Backup</button>
-      <button class="btn btn-primary" onclick="location.reload()">🔄 Refresh</button>
-    </div>
-  </nav>
-
-  <div class="main-container">
-    <aside class="sidebar">
-      <input type="text" class="search-box" id="searchInput" placeholder="🔍 Search...">
-      <div class="member-list" id="memberList"></div>
-      <button class="btn btn-primary" style="width:100%;margin-top:0.8rem;" onclick="addNewMember()">
-        ➕ Add Family Member
+<nav class="navbar navbar-expand-lg navbar-dark main-nav sticky-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand logo" href="#home">IN THE GROOVES<span>CAR DETAILING</span></a>
+    <div class="header-right">
+      <a href="tel:+12707340619" class="header-phone">
+        <i class="fa-solid fa-phone"></i>
+        <span class="phone-number">+1 270-734-0619</span>
+      </a>
+      <a href="https://web.facebook.com/profile.php?id=61580587135921" target="_blank" rel="noopener noreferrer" class="header-phone" aria-label="Facebook">
+        <i class="fa-brands fa-facebook-f"></i>
+        <span class="phone-number">Facebook</span>
+      </a>
+      <a href="#quote" class="btn btn-cta btn-magnetic btn-ripple">Get a Quote</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
       </button>
-    </aside>
-    <main class="content" id="mainContent">
-      <div class="empty-state">
-        <h2>👈 Select a member</h2>
-        <p>or add a new family member</p>
-      </div>
-    </main>
+    </div>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto gap-1">
+        <li class="nav-item"><a class="nav-link nav-underline active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link nav-underline" href="#about">About Us</a></li>
+        <li class="nav-item"><a class="nav-link nav-underline" href="#services-pricing">Services &amp; Pricing</a></li>
+        <li class="nav-item"><a class="nav-link nav-underline" href="#testimonials">Reviews</a></li>
+        <li class="nav-item"><a class="nav-link nav-underline" href="#location">Service Area</a></li>
+        <li class="nav-item"><a class="nav-link nav-underline" href="#contact">Contact Us</a></li>
+      </ul>
+      <a href="#quote" class="btn btn-cta d-lg-none w-100 mt-2">Get a Quote</a>
+    </div>
   </div>
+</nav>
 
-  <div class="toast" id="toast"></div>
-  <input type="file" id="fileInput" accept="image/*" style="display:none;">
+<!-- HERO -->
+<header class="hero" id="home">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-7">
+        <h1 class="hero-title hero-load delay-1">PRECISION MEETS<br>PERFECTION.</h1>
+        <p class="hero-text hero-load delay-2">In The Grooves Car Detailing provides expert interior and exterior detailing to keep your vehicle spotless and protected. Trusted by car owners who demand the best.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4 btn-group hero-load delay-3">
+          <a href="#services-pricing" class="btn btn-cta btn-magnetic btn-ripple">View Services &amp; Pricing</a>
+          <a href="#quote" class="btn btn-outline-cta btn-magnetic btn-ripple">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="mouse"></div>
+  </div>
+</header>
 
-  <script>
-    // ========================================
-    // 🔑 PUT YOUR BIN ID AND API KEY HERE
-    // ========================================
-    const BIN_ID = "69f9b83b36566621a828a96a";
-    const API_KEY = "$2a$10$alNSWVBZM5Lzvl4jXVECI.RRtRAOrQAsRZtNxztUppQbtZ5EQ0we.";
-    const BIN_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
+<!-- STATS BAR -->
+<section class="stats-bar">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-6 col-md-3 stat-item">
+        <span class="stat-num">100+</span>
+        <span class="stat-label">Vehicles<br>Detailed</span>
+      </div>
+      <div class="col-6 col-md-3 stat-item">
+        <span class="stat-num">4.9★</span>
+        <span class="stat-label">Customer<br>Rating</span>
+      </div>
+      <div class="col-6 col-md-3 stat-item">
+        <span class="stat-num">20+</span>
+        <span class="stat-label">Corporate<br>Clients</span>
+      </div>
+      <div class="col-6 col-md-3 stat-item">
+        <span class="stat-num">98%</span>
+        <span class="stat-label">Client<br>Retention</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-    let familyData = {};
-    let currentMemberId = null;
-    let currentUploadField = null;
-
-    function showToast(msg, isError = false) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.style.background = isError ? '#ef4444' : '#10b981';
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 3000);
-    }
-
-    async function loadData() {
-      try {
-        const response = await fetch(BIN_URL + '/latest', {
-          headers: { 'X-Master-Key': API_KEY }
-        });
-        if (!response.ok) throw new Error('Cannot connect to database');
-        const result = await response.json();
-        familyData = result.record || {};
-        if (Object.keys(familyData).length === 0) {
-          showToast('Database empty. Add a family member!', true);
-        }
-        if (!currentMemberId || !familyData[currentMemberId]) {
-          currentMemberId = Object.keys(familyData)[0] || null;
-        }
-        renderMemberList();
-        if (currentMemberId) renderForm(currentMemberId);
-        showToast('✅ Data loaded from cloud');
-      } catch (error) {
-        showToast('❌ ' + error.message, true);
-        console.error(error);
-      }
-    }
-
-    async function saveData() {
-      try {
-        const response = await fetch(BIN_URL, {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-            'X-Master-Key': API_KEY
-          },
-          body: JSON.stringify(familyData)
-        });
-        if (!response.ok) throw new Error('Save failed');
-        showToast('✅ Saved! All devices can see this.');
-      } catch (error) {
-        showToast('❌ ' + error.message, true);
-        console.error(error);
-      }
-    }
-
-    function exportData() {
-      const blob = new Blob([JSON.stringify(familyData, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'family-vault-backup-' + new Date().toISOString().slice(0,10) + '.json';
-      a.click();
-      showToast('✅ Backup downloaded!');
-    }
-
-    function imageToBase64(file) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function handleImageUpload(memberId, field, file) {
-      if (!file) return;
-      if (file.size > 2 * 1024 * 1024) {
-        showToast('Image too large! Max 2MB.', true);
-        return;
-      }
-      const base64 = await imageToBase64(file);
-      const member = familyData[memberId];
-      if (!member) return;
-      
-      if (field === 'profilePhoto') member.profilePhoto = base64;
-      else if (field.startsWith('idCard')) { member.idCard = member.idCard || {}; member.idCard.image = base64; }
-      else if (field.startsWith('dl')) { member.drivingLicense = member.drivingLicense || {}; member.drivingLicense.image = base64; }
-      else if (field.startsWith('passport')) { member.passport = member.passport || {}; member.passport.image = base64; }
-      
-      await saveData();
-      renderForm(memberId);
-      showToast('✅ Image uploaded!');
-    }
-
-    function triggerImageUpload(memberId, field) {
-      currentUploadField = { memberId, field };
-      document.getElementById('fileInput').click();
-    }
-
-    async function removeImage(memberId, field) {
-      const member = familyData[memberId];
-      if (!member) return;
-      if (field === 'profilePhoto') member.profilePhoto = '';
-      else if (field.startsWith('idCard')) { if (member.idCard) member.idCard.image = ''; }
-      else if (field.startsWith('dl')) { if (member.drivingLicense) member.drivingLicense.image = ''; }
-      else if (field.startsWith('passport')) { if (member.passport) member.passport.image = ''; }
-      await saveData();
-      renderForm(memberId);
-      showToast('Image removed');
-    }
-
-    function renderMemberList(filter = '') {
-      const container = document.getElementById('memberList');
-      const members = Object.entries(familyData);
-      const filtered = members.filter(([id, data]) => {
-        const name = `${data.firstName || ''} ${data.lastName || ''}`.toLowerCase();
-        return name.includes(filter.toLowerCase());
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = '<div class="empty-state">No members found</div>';
-        return;
-      }
-
-      container.innerHTML = filtered.map(([id, data]) => {
-        const initials = ((data.firstName || '')[0] + (data.lastName || '')[0]).toUpperCase() || '?';
-        return `
-          <div class="member-card ${id === currentMemberId ? 'active' : ''}" onclick="selectMember('${id}')">
-            <div class="avatar">${data.profilePhoto ? `<img src="${data.profilePhoto}">` : initials}</div>
-            <div class="member-info">
-              <div class="member-name">${data.firstName || '?'} ${data.lastName || ''}</div>
-              <div class="member-role">${data.relationship || ''}</div>
+<!-- ABOUT SECTION -->
+<section class="section-about" id="about">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <div class="about-img-grid">
+          <div class="img-reveal" style="grid-column: span 2;">
+            <img src="https://images.unsplash.com/photo-1632823471799-c3812077da2d?q=80&w=685&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Engine bay cleaning" style="height: 380px; width: 100%; object-fit: cover; border-radius: 10px;">
+          </div>
+          <div class="audience-badge float-slow badge-bounce">
+            <span class="num">80+</span>
+            <span class="label">Happy Customers</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <p class="eyebrow reveal-up"><i class="fa-solid fa-car"></i> ABOUT In The Grooves Car Detailing</p>
+        <h2 class="section-title reveal-left">DRIVEN BY PASSION<br>POWERED BY PRECISION</h2>
+        <p class="section-text reveal-up">Founded with a mission to elevate car care, In The Grooves Car Detailing combines cutting-edge tools with skilled hands to deliver top-tier interior and exterior detailing for both personal and business vehicles.</p>
+        <p class="section-text reveal-up">From restoring your car's interior to ensuring a flawless exterior shine, every job is handled with the utmost care, attention, and a customer-first approach.</p>
+        <div class="row mt-4 g-3">
+          <div class="col-5">
+            <div class="exp-badge badge-bounce">
+              <span class="num">3+</span>
+              <span class="label">Years of<br>Experience</span>
             </div>
           </div>
-        `;
-      }).join('');
-    }
-
-    function selectMember(id) {
-      currentMemberId = id;
-      renderMemberList(document.getElementById('searchInput').value);
-      renderForm(id);
-    }
-
-    async function addNewMember() {
-      const id = 'mem_' + Date.now();
-      familyData[id] = {
-        firstName: 'New', lastName: 'Member', relationship: 'Self',
-        dob: '', gender: 'Male', email: '',
-        phones: [{ number: '', type: 'Mobile' }], address: '',
-        idCard: { number: '', issueDate: '', expiryDate: '', authority: '', image: '' },
-        drivingLicense: { number: '', issueDate: '', expiryDate: '', class: '', restrictions: '', state: '', image: '' },
-        passport: { number: '', issueDate: '', expiryDate: '', nationality: '', image: '' },
-        profilePhoto: ''
-      };
-      await saveData();
-      currentMemberId = id;
-      renderMemberList();
-      renderForm(id);
-      showToast('➕ New member added!');
-    }
-
-    async function deleteMember(id) {
-      if (Object.keys(familyData).length <= 1) {
-        showToast('Cannot delete last member!', true);
-        return;
-      }
-      if (!confirm('Delete this member?')) return;
-      delete familyData[id];
-      await saveData();
-      currentMemberId = Object.keys(familyData)[0];
-      renderMemberList();
-      renderForm(currentMemberId);
-      showToast('🗑️ Member deleted');
-    }
-
-    function addPhoneField() {
-      const container = document.getElementById('phonesContainer');
-      const div = document.createElement('div');
-      div.className = 'phone-row';
-      div.innerHTML = `
-        <input type="text" class="phone-num" placeholder="Number">
-        <select class="phone-type">
-          <option>Mobile</option><option>Home</option><option>Work</option><option>Other</option>
-        </select>
-        <button class="btn btn-sm btn-danger" onclick="this.parentElement.remove()">✕</button>
-      `;
-      container.appendChild(div);
-    }
-
-    function renderForm(memberId) {
-      const m = familyData[memberId];
-      if (!m) {
-        document.getElementById('mainContent').innerHTML = '<div class="empty-state"><h2>Select a member</h2></div>';
-        return;
-      }
-
-      const phonesHTML = (m.phones || []).map(p => `
-        <div class="phone-row">
-          <input type="text" class="phone-num" value="${p.number || ''}" placeholder="Number">
-          <select class="phone-type">
-            <option ${p.type==='Mobile'?'selected':''}>Mobile</option>
-            <option ${p.type==='Home'?'selected':''}>Home</option>
-            <option ${p.type==='Work'?'selected':''}>Work</option>
-            <option ${p.type==='Other'?'selected':''}>Other</option>
-          </select>
-          <button class="btn btn-sm btn-danger" onclick="this.parentElement.remove()">✕</button>
+          <div class="col-7">
+            <ul class="check-list">
+              <li><i class="fa-solid fa-circle-check"></i> Interior Deep Cleaning</li>
+              <li><i class="fa-solid fa-circle-check"></i> Exterior Polishing</li>
+              <li><i class="fa-solid fa-circle-check"></i> Paint Protection</li>
+            </ul>
+          </div>
         </div>
-      `).join('');
+      </div>
+    </div>
+  </div>
+</section>
 
-      const imageBox = (label, imageData, field) => `
-        <div class="image-upload-box ${imageData ? 'has-image' : ''}" onclick="triggerImageUpload('${memberId}', '${field}')">
-          ${imageData ? `<img src="${imageData}"><button class="remove-btn" onclick="event.stopPropagation();removeImage('${memberId}','${field}')">✕</button>` : `<div class="placeholder">📷 ${label}</div>`}
+<section class="section-services-pricing" id="services-pricing">
+  <div class="container">
+    <div class="text-center mb-5">
+      <p class="eyebrow justify-content-center d-flex"><i class="fa-solid fa-car"></i> OUR SERVICES &amp; PRICING</p>
+      <h2 class="section-title">PREMIUM DETAILING — FLAT RATE PRICING</h2>
+      <p class="section-text mx-auto" style="max-width:600px;">Choose exactly what you need. Both services are $200 each, or get the complete package for $350.</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-4 col-md-6">
+        <div class="service-price-card hover-lift tilt-card">
+          <i class="fa-solid fa-couch"></i>
+          <h5>Interior Detailing</h5>
+          <div class="price-tag">$200</div>
+          <p>Complete interior restoration — spotless, fresh, and hygienic.</p>
+          <ul class="feature-list">
+            <li><i class="fa-solid fa-circle-check"></i> Deep Vacuum &amp; Steam Cleaning</li>
+            <li><i class="fa-solid fa-circle-check"></i> Upholstery &amp; Carpet Shampoo</li>
+            <li><i class="fa-solid fa-circle-check"></i> Dashboard &amp; Trim Conditioning</li>
+            <li><i class="fa-solid fa-circle-check"></i> Odor &amp; Bacteria Elimination</li>
+          </ul>
+          <a href="#quote" class="btn btn-cta btn-magnetic btn-ripple">Book Interior Only</a>
         </div>
-      `;
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="service-price-card featured hover-lift shimmer tilt-card">
+          <i class="fa-solid fa-star"></i>
+          <h5>Full Package</h5>
+          <div class="price-tag">$350</div>
+          <p>Interior + Exterior — the complete showroom treatment.</p>
+          <ul class="feature-list">
+            <li><i class="fa-solid fa-circle-check"></i> Interior Detailing (all services)</li>
+            <li><i class="fa-solid fa-circle-check"></i> Exterior Detailing (all services)</li>
+            <li><i class="fa-solid fa-circle-check"></i> Premium Wax &amp; Paint Sealant</li>
+            <li><i class="fa-solid fa-circle-check"></i> Full Interior &amp; Exterior Protection</li>
+          </ul>
+          <a href="#quote" class="btn btn-cta btn-magnetic btn-ripple">Book Full Package</a>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="service-price-card hover-lift tilt-card">
+          <i class="fa-solid fa-spray-can-sparkles"></i>
+          <h5>Exterior Detailing</h5>
+          <div class="price-tag">$200</div>
+          <p>Showroom-quality exterior shine with long-lasting protection.</p>
+          <ul class="feature-list">
+            <li><i class="fa-solid fa-circle-check"></i> Premium Hand Wash &amp; Dry</li>
+            <li><i class="fa-solid fa-circle-check"></i> Clay Bar Decontamination</li>
+            <li><i class="fa-solid fa-circle-check"></i> High-Grade Wax &amp; Sealant</li>
+            <li><i class="fa-solid fa-circle-check"></i> Tire &amp; Trim Dressing</li>
+          </ul>
+          <a href="#quote" class="btn btn-cta btn-magnetic btn-ripple">Book Exterior Only</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-      document.getElementById('mainContent').innerHTML = `
-        <h2 style="margin-bottom:1rem;">📋 ${m.firstName || ''} ${m.lastName || ''}</h2>
-        
-        <div class="section">
-          <div class="section-title">👤 Personal Information</div>
-          <div class="form-grid">
-            <div class="form-group"><label>Profile Photo</label>${imageBox('Profile Photo', m.profilePhoto, 'profilePhoto')}</div>
-            <div class="form-group"><label>First Name</label><input type="text" id="f_firstName" value="${m.firstName || ''}"></div>
-            <div class="form-group"><label>Last Name</label><input type="text" id="f_lastName" value="${m.lastName || ''}"></div>
-            <div class="form-group"><label>Relationship</label>
-              <select id="f_relationship">
-                ${['Self','Spouse','Son','Daughter','Father','Mother','Brother','Sister'].map(r => `<option ${m.relationship===r?'selected':''}>${r}</option>`).join('')}
+<section class="section-testimonials" id="testimonials">
+  <div class="container">
+    <div class="row align-items-start mb-5 gy-3">
+      <div class="col-lg-7">
+        <p class="eyebrow reveal-up"><i class="fa-solid fa-car"></i> CLIENT FEEDBACK</p>
+        <h2 class="section-title reveal-left">TRUSTED BY BUSINESSES WHO PRIORITIZE QUALITY AUTO CARE</h2>
+      </div>
+      <div class="col-lg-5">
+        <div class="d-flex align-items-center gap-3">
+          <div class="avatar-stack">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="">
+            <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="">
+            <span class="avatar-more">+</span>
+          </div>
+          <div><strong>4.8k Best Reviews</strong><div class="text-muted small">For In The Grooves Car Detailing</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonials-track">
+      <div class="testimonial-col"><div class="testimonial-card"><div class="d-flex justify-content-between"><div class="stars star-pop"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><i class="fa-solid fa-quote-right quote-icon"></i></div><p>"The interior detailing was incredible — my car feels brand new again. Super friendly and professional team."</p><div class="d-flex align-items-center gap-3 mt-3"><img src="https://randomuser.me/api/portraits/women/68.jpg" class="reviewer-avatar" alt=""><div><strong>Aisha Mohammed</strong><div class="text-muted small">Small Business Owner</div></div></div></div></div>
+      <div class="testimonial-col"><div class="testimonial-card"><div class="d-flex justify-content-between"><div class="stars star-pop"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><i class="fa-solid fa-quote-right quote-icon"></i></div><p>"Outstanding exterior detailing! My car has never looked this good. The wax and sealant job was flawless."</p><div class="d-flex align-items-center gap-3 mt-3"><img src="https://randomuser.me/api/portraits/men/54.jpg" class="reviewer-avatar" alt=""><div><strong>Michael Turner</strong><div class="text-muted small">Managing Director</div></div></div></div></div>
+      <div class="testimonial-col"><div class="testimonial-card"><div class="d-flex justify-content-between"><div class="stars star-pop"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><i class="fa-solid fa-quote-right quote-icon"></i></div><p>"In The Grooves Car Detailing has been our go-to for fleet detailing. Consistent quality, always on time, and great value."</p><div class="d-flex align-items-center gap-3 mt-3"><img src="https://randomuser.me/api/portraits/women/22.jpg" class="reviewer-avatar" alt=""><div><strong>Sarah Kim</strong><div class="text-muted small">Operations Manager</div></div></div></div></div>
+      <div class="testimonial-col"><div class="testimonial-card"><div class="d-flex justify-content-between"><div class="stars star-pop"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><i class="fa-solid fa-quote-right quote-icon"></i></div><p>"Booked the full package before a big client meeting and the car looked showroom new. Worth every penny."</p><div class="d-flex align-items-center gap-3 mt-3"><img src="https://randomuser.me/api/portraits/men/41.jpg" class="reviewer-avatar" alt=""><div><strong>David Chen</strong><div class="text-muted small">Real Estate Agent</div></div></div></div></div>
+      <div class="testimonial-col"><div class="testimonial-card"><div class="d-flex justify-content-between"><div class="stars star-pop"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><i class="fa-solid fa-quote-right quote-icon"></i></div><p>"They come right to your driveway, which makes life so much easier. Friendly team, fair pricing, great results."</p><div class="d-flex align-items-center gap-3 mt-3"><img src="https://randomuser.me/api/portraits/women/53.jpg" class="reviewer-avatar" alt=""><div><strong>Laura Bennett</strong><div class="text-muted small">Homeowner</div></div></div></div></div>
+      <div class="testimonial-col"><div class="testimonial-card"><div class="d-flex justify-content-between"><div class="stars star-pop"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><i class="fa-solid fa-quote-right quote-icon"></i></div><p>"Our delivery vans needed serious work and they handled the whole fleet in one weekend. Highly recommend."</p><div class="d-flex align-items-center gap-3 mt-3"><img src="https://randomuser.me/api/portraits/men/76.jpg" class="reviewer-avatar" alt=""><div><strong>James Whitfield</strong><div class="text-muted small">Logistics Manager</div></div></div></div></div>
+    </div>
+    <div class="scroll-dots" id="testimonialDots">
+      <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+  </div>
+</section>
+
+<section class="section-location" id="location">
+  <div class="container">
+    <div class="row align-items-center gy-4">
+      <div class="col-lg-5">
+        <p class="eyebrow reveal-up"><i class="fa-solid fa-location-dot"></i> SERVICE AREA</p>
+        <h2 class="section-title reveal-left">WE COME TO YOU</h2>
+        <p class="section-text" style="font-size:1.1rem;color:var(--text-light);"><strong style="color:var(--red);font-size:1.4rem;font-family:var(--font-display);">MOBILE TO ANYWHERE AROUND THE AREA</strong></p>
+        <p class="section-text">Based in <strong style="color:var(--white);">Elizabethtown, Kentucky</strong>, we bring our premium detailing services directly to your location — whether you're at home, work, or anywhere in between.</p>
+        <div class="location-badge pulse-glow"><i class="fa-solid fa-map-pin"></i> Elizabethtown, KY</div>
+        <div class="mt-3 d-flex gap-3 flex-wrap">
+          <span style="color:var(--text-muted);font-size:.85rem;"><i class="fa-solid fa-check-circle" style="color:var(--red);"></i> Mobile service</span>
+          <span style="color:var(--text-muted);font-size:.85rem;"><i class="fa-solid fa-check-circle" style="color:var(--red);"></i> Flexible scheduling</span>
+          <span style="color:var(--text-muted);font-size:.85rem;"><i class="fa-solid fa-check-circle" style="color:var(--red);"></i> Free quotes</span>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="map-container">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d24918.874025540077!2d-85.882729132314!3d37.69361352715025!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x886885e483f75b4b%3A0x81c3a39b00ad0e4b!2sElizabethtown%2C%20KY%2042701!5e0!3m2!1sen!2sus!4v1700000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Elizabethtown Kentucky Map"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-quote" id="quote">
+  <div class="container position-relative">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <p class="eyebrow reveal-up"><i class="fa-solid fa-pencil"></i> GET A QUOTE</p>
+        <h2 class="section-title text-white reveal-left">READY TO GIVE YOUR CAR THE ROYAL TREATMENT?</h2>
+        <p class="section-text text-light-50">Tell us about your vehicle and what you need. We'll get back to you within 24 hours with a personalized quote and availability.</p>
+        <div class="mt-4 d-flex flex-wrap gap-4">
+          <div><i class="fa-solid fa-phone" style="color:var(--red);font-size:1.4rem;"></i><p class="text-light-50 small mt-1">Call us anytime<br><strong style="color:var(--white);">+1 270-734-0619</strong></p></div>
+          <div><i class="fa-solid fa-envelope" style="color:var(--red);font-size:1.4rem;"></i><p class="text-light-50 small mt-1">Email us<br><strong style="color:var(--white);">gtwebstudio101@gmail.com</strong></p></div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <form class="quote-form" id="quoteForm">
+          <input type="hidden" name="_subject" value="New Quote Request - In The Grooves Car Detailing">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <input type="text" id="formName" name="name" placeholder="Your Name" required>
+            </div>
+            <div class="col-md-6">
+              <input type="email" id="formEmail" name="email" placeholder="Your Email" required>
+            </div>
+            <div class="col-12">
+              <input type="tel" id="formPhone" name="phone" placeholder="Phone Number">
+            </div>
+            <div class="col-12">
+              <select id="formService" name="service" required>
+                <option value="">Select Service</option>
+                <option value="Interior Detailing — $200">Interior Detailing — $200</option>
+                <option value="Exterior Detailing — $200">Exterior Detailing — $200</option>
+                <option value="Full Package — $350">Full Package — $350</option>
               </select>
             </div>
-            <div class="form-group"><label>Date of Birth</label><input type="date" id="f_dob" value="${m.dob || ''}"></div>
-            <div class="form-group"><label>Gender</label>
-              <select id="f_gender">
-                <option ${m.gender==='Male'?'selected':''}>Male</option>
-                <option ${m.gender==='Female'?'selected':''}>Female</option>
-              </select>
+            
+            <!-- Calendar Trigger Button -->
+            <div class="col-12">
+              <div class="calendar-trigger" data-bs-toggle="modal" data-bs-target="#calendarModal">
+                <i class="fa-regular fa-calendar"></i>
+                <span>Select Appointment Date & Time</span>
+                <span class="selected-info" id="selectedInfo">Not selected</span>
+              </div>
+              <input type="hidden" id="selectedDate" name="appointment_date" value="">
+              <input type="hidden" id="selectedTime" name="appointment_time" value="">
             </div>
-            <div class="form-group"><label>Email</label><input type="email" id="f_email" value="${m.email || ''}"></div>
-            <div class="form-group full-width">
-              <label>📱 Phone Numbers</label>
-              <div id="phonesContainer">${phonesHTML}</div>
-              <button class="btn btn-sm btn-primary" style="margin-top:0.4rem;" onclick="addPhoneField()">+ Add Phone</button>
+            
+            <div class="col-12">
+              <textarea id="formMessage" name="message" rows="3" placeholder="Tell us about your vehicle (make, model, year, any special requests...)" style="resize:vertical;"></textarea>
             </div>
-            <div class="form-group full-width"><label>Address</label><input type="text" id="f_address" value="${m.address || ''}"></div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-cta w-100" id="submitBtn">
+                <span class="btn-text">Send Quote Request <i class="fa-solid fa-arrow-right"></i></span>
+                <span class="btn-loading" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i> Sending...</span>
+              </button>
+              <div id="formMessageBox" style="display:none; margin-top:1rem; padding:1rem; border-radius:8px; text-align:center;"></div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Calendar Modal -->
+<div class="modal fade calendar-modal" id="calendarModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" style="color:var(--white);font-family:var(--font-display);">Select Appointment</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="calendar-wrapper">
+          <div class="calendar-header">
+            <button type="button" id="modalPrevMonth"><i class="fa-solid fa-chevron-left"></i></button>
+            <h6 id="modalCalendarMonthYear">June 2026</h6>
+            <button type="button" id="modalNextMonth"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+            </thead>
+            <tbody id="modalCalendarBody"></tbody>
+          </table>
+          <small class="calendar-label" id="calendarHoursLabel"><i class="fa-regular fa-calendar-check"></i> Click a date to select it</small>
+          <div class="time-slots" id="modalTimeSlots">
+            <span class="calendar-label" id="timeSlotsPlaceholder">Select a date to see available times</span>
           </div>
         </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-cta" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-cta" id="confirmBooking" data-bs-dismiss="modal">Confirm Selection</button>
+      </div>
+    </div>
+  </div>
+</div>
 
-        <div class="section">
-          <div class="section-title">🪪 ID Card</div>
-          <div class="form-grid">
-            <div class="form-group"><label>ID Number</label><input type="text" id="f_idNumber" value="${m.idCard?.number || ''}"></div>
-            <div class="form-group"><label>Issue Date</label><input type="date" id="f_idIssue" value="${m.idCard?.issueDate || ''}"></div>
-            <div class="form-group"><label>Expiry Date</label><input type="date" id="f_idExpiry" value="${m.idCard?.expiryDate || ''}"></div>
-            <div class="form-group"><label>Authority</label><input type="text" id="f_idAuthority" value="${m.idCard?.authority || ''}"></div>
-            <div class="form-group">${imageBox('ID Card', m.idCard?.image, 'idCard_image')}</div>
-          </div>
+<footer class="site-footer" id="contact">
+  <div class="container py-5">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <a class="logo footer-logo" href="#">In The Grooves<span> Car Detailing</span></a>
+        <p class="footer-text">Driven by excellence in auto care, delivering expert interior and exterior detailing with lasting protection for every vehicle we serve.</p>
+        <div class="d-flex gap-2 mt-3 topbar-social" style="justify-content:flex-start;">
+          <a href="#" class="social-hover" style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.05);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:.75rem;"><i class="fa-brands fa-facebook-f"></i></a>
         </div>
+      </div>
+      <div class="col-lg-2 col-6">
+        <h6 class="footer-heading">Quick Links</h6>
+        <ul class="footer-links">
+          <li><a href="#home" class="footer-link-hover"><i class="fa-solid fa-circle-check"></i> Home</a></li>
+          <li><a href="#about"><i class="fa-solid fa-circle-check"></i> About Us</a></li>
+          <li><a href="#services-pricing"><i class="fa-solid fa-circle-check"></i> Services</a></li>
+          <li><a href="#testimonials"><i class="fa-solid fa-circle-check"></i> Reviews</a></li>
+          <li><a href="#location"><i class="fa-solid fa-circle-check"></i> Service Area</a></li>
+          <li><a href="#contact"><i class="fa-solid fa-circle-check"></i> Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-6">
+        <h6 class="footer-heading">Our Services</h6>
+        <ul class="footer-links">
+          <li><a href="#services-pricing" class="footer-link-hover"><i class="fa-solid fa-circle-check"></i> Interior Detailing</a></li>
+          <li><a href="#services-pricing"><i class="fa-solid fa-circle-check"></i> Exterior Detailing</a></li>
+          <li><a href="#services-pricing"><i class="fa-solid fa-circle-check"></i> Full Package</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h6 class="footer-heading">Contact Info</h6>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-phone"></i> <span>Phone Number<br><a href="tel:+12707340619">+1 270-734-0619</a></span></li>
+          <li><i class="fa-solid fa-envelope"></i> <span>Email Address<br><a href="mailto:gtwebstudio101@gmail.com">gtwebstudio101@gmail.com</a></span></li>
+          <li><i class="fa-solid fa-location-dot"></i> <span>Garage Address<br>Elizabethtown, KY</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container d-flex flex-wrap justify-content-between py-3">
+      <span>&copy; 2026 In The Grooves Car Detailing. All Rights Reserved.</span>
+      <span><a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms of Service</a></span>
+    </div>
+  </div>
+</footer>
 
-        <div class="section">
-          <div class="section-title">🚗 Driving License</div>
-          <div class="form-grid">
-            <div class="form-group"><label>License Number</label><input type="text" id="f_dlNumber" value="${m.drivingLicense?.number || ''}"></div>
-            <div class="form-group"><label>Issue Date</label><input type="date" id="f_dlIssue" value="${m.drivingLicense?.issueDate || ''}"></div>
-            <div class="form-group"><label>Expiry Date</label><input type="date" id="f_dlExpiry" value="${m.drivingLicense?.expiryDate || ''}"></div>
-            <div class="form-group"><label>Class</label><input type="text" id="f_dlClass" value="${m.drivingLicense?.class || ''}"></div>
-            <div class="form-group"><label>Restrictions</label><input type="text" id="f_dlRestrictions" value="${m.drivingLicense?.restrictions || ''}"></div>
-            <div class="form-group"><label>State</label><input type="text" id="f_dlState" value="${m.drivingLicense?.state || ''}"></div>
-            <div class="form-group">${imageBox('License', m.drivingLicense?.image, 'dl_image')}</div>
-          </div>
-        </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
-        <div class="section">
-          <div class="section-title">🌍 Passport</div>
-          <div class="form-grid">
-            <div class="form-group"><label>Passport Number</label><input type="text" id="f_passportNumber" value="${m.passport?.number || ''}"></div>
-            <div class="form-group"><label>Issue Date</label><input type="date" id="f_passportIssue" value="${m.passport?.issueDate || ''}"></div>
-            <div class="form-group"><label>Expiry Date</label><input type="date" id="f_passportExpiry" value="${m.passport?.expiryDate || ''}"></div>
-            <div class="form-group"><label>Nationality</label><input type="text" id="f_passportNationality" value="${m.passport?.nationality || ''}"></div>
-            <div class="form-group">${imageBox('Passport', m.passport?.image, 'passport_image')}</div>
-          </div>
-        </div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  gsap.registerPlugin(ScrollTrigger);
+  const loader = document.querySelector('.loading-screen');
+  if (loader) setTimeout(() => loader.classList.add('done'), 600);
+  const progressBar = document.createElement('div');
+  progressBar.className = 'scroll-progress';
+  document.body.appendChild(progressBar);
+  window.addEventListener('scroll', () => { const scrollTop = window.pageYOffset; const docHeight = document.documentElement.scrollHeight - window.innerHeight; progressBar.style.width = (scrollTop / docHeight * 100) + '%'; }, { passive: true });
+  
+  const navbar = document.querySelector('.main-nav');
+  const hero = document.querySelector('.hero');
+  const heroHeight = hero ? hero.offsetHeight : 100;
+  
+  window.addEventListener('scroll', () => {
+    if (window.pageYOffset > heroHeight * 0.5) {
+      navbar.classList.add('nav-scrolled');
+    } else {
+      navbar.classList.remove('nav-scrolled');
+    }
+  }, { passive: true });
+  
+  const sections = document.querySelectorAll('section[id], header[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  window.addEventListener('scroll', () => { let current = ''; sections.forEach(s => { if (window.pageYOffset >= s.offsetTop - 100) current = s.getAttribute('id'); }); navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current)); }, { passive: true });
+  document.querySelectorAll('a[href^="#"]').forEach(a => { a.addEventListener('click', function(e) { e.preventDefault(); const target = document.querySelector(this.getAttribute('href')); if (target) window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - 80, behavior: 'smooth' }); }); });
+  document.querySelectorAll('.hero-load').forEach((el, i) => setTimeout(() => el.classList.add('animated'), 100 + i * 150));
+  const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -40px 0px' };
+  const revealObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); } }); }, observerOptions);
+  document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-scale, .stagger-children, .star-pop').forEach(el => revealObserver.observe(el));
+  const imgRevealObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('revealed'); imgRevealObserver.unobserve(entry.target); } }); }, { threshold: 0.2 });
+  document.querySelectorAll('.img-reveal').forEach(el => imgRevealObserver.observe(el));
+  document.querySelectorAll('.stat-num').forEach(stat => { const final = stat.textContent; const num = parseFloat(final.match(/[\d.]+/)); if (num) { gsap.from(stat, { scrollTrigger: { trigger: stat, start: 'top 85%' }, textContent: 0, duration: 2, ease: 'power2.out', snap: { textContent: 1 }, onUpdate: function() { stat.textContent = Math.round(this.targets()[0].textContent) + final.replace(/[\d.]+/, ''); }, onComplete: function() { stat.textContent = final; } }); } });
+  gsap.from('.about-img-grid', { scrollTrigger: { trigger: '.section-about', start: 'top 75%' }, x: -50, opacity: 0, duration: 1, ease: 'power3.out' });
+  document.querySelectorAll('.tilt-card').forEach(card => { card.addEventListener('mousemove', (e) => { const rect = card.getBoundingClientRect(); card.style.transform = `perspective(1000px) rotateX(${(e.clientY - rect.top - rect.height/2)/25}deg) rotateY(${-(e.clientX - rect.left - rect.width/2)/25}deg) translateZ(10px)`; }); card.addEventListener('mouseleave', () => card.style.transform = ''); });
+  gsap.from('.testimonial-card', { scrollTrigger: { trigger: '.section-testimonials', start: 'top 70%' }, y: 50, opacity: 0, duration: 0.9, stagger: 0.15, ease: 'power3.out' });
+  gsap.from('.section-location .col-lg-5 > *', { scrollTrigger: { trigger: '.section-location', start: 'top 75%' }, x: -30, opacity: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out' });
+  gsap.from('.map-container', { scrollTrigger: { trigger: '.section-location', start: 'top 75%' }, x: 50, opacity: 0, scale: 0.95, duration: 1, ease: 'power3.out' });
+  gsap.from('.quote-form', { scrollTrigger: { trigger: '.section-quote', start: 'top 70%' }, y: 40, opacity: 0, duration: 1, ease: 'power3.out' });
+  gsap.from('.site-footer .row > div', { scrollTrigger: { trigger: '.site-footer', start: 'top 85%' }, y: 30, opacity: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out' });
+  
+  if (hero) { const canvas = document.createElement('canvas'); canvas.id = 'particles-canvas'; hero.appendChild(canvas); const ctx = canvas.getContext('2d'); let particles = []; function resize() { canvas.width = hero.offsetWidth; canvas.height = hero.offsetHeight; } resize(); window.addEventListener('resize', resize); for (let i = 0; i < 25; i++) particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, size: Math.random() * 2 + 0.5, vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3, opacity: Math.random() * 0.4 + 0.1 }); function animateParticles() { ctx.clearRect(0, 0, canvas.width, canvas.height); particles.forEach((p, i) => { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > canvas.width) p.vx *= -1; if (p.y < 0 || p.y > canvas.height) p.vy *= -1; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fillStyle = `rgba(232,57,47,${p.opacity})`; ctx.fill(); for (let j = i + 1; j < particles.length; j++) { const dx = particles[j].x - p.x, dy = particles[j].y - p.y, dist = Math.sqrt(dx * dx + dy * dy); if (dist < 140) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(particles[j].x, particles[j].y); ctx.strokeStyle = `rgba(232,57,47,${0.08 * (1 - dist/140)})`; ctx.lineWidth = 0.5; ctx.stroke(); } } }); requestAnimationFrame(animateParticles); } animateParticles(); }
+  document.querySelectorAll('.btn-magnetic').forEach(btn => { btn.addEventListener('mousemove', (e) => { const rect = btn.getBoundingClientRect(); btn.style.transform = `translate(${(e.clientX - rect.left - rect.width/2) * 0.12}px, ${(e.clientY - rect.top - rect.height/2) * 0.12}px)`; }); btn.addEventListener('mouseleave', () => btn.style.transform = ''); });
+  
+  // Calendar Modal Functionality
+  let currentDate = new Date();
+  let selectedDate = null;
+  let selectedTime = null;
 
-        <div class="action-buttons">
-          <button class="btn btn-primary" onclick="saveMember('${memberId}')">💾 Save Changes</button>
-          <button class="btn btn-danger" onclick="deleteMember('${memberId}')">🗑️ Delete Member</button>
-        </div>
-      `;
+  // Business hours: weekdays 7am-10am (last booking start 9am to finish by 10),
+  // weekends 7am-5pm (last booking start 4pm to finish by 5pm)
+  const weekdaySlots = ['7:00 AM', '8:00 AM', '9:00 AM'];
+  const weekendSlots = ['7:00 AM', '8:00 AM', '9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM'];
+
+  function getSlotsForDate(dateObj) {
+    const day = dateObj.getDay(); // 0 = Sunday, 6 = Saturday
+    const isWeekend = (day === 0 || day === 6);
+    return { slots: isWeekend ? weekendSlots : weekdaySlots, isWeekend: isWeekend };
+  }
+
+  function renderTimeSlots(dateObj) {
+    const container = document.getElementById('modalTimeSlots');
+    const hoursLabel = document.getElementById('calendarHoursLabel');
+    container.innerHTML = '';
+
+    if (!dateObj) {
+      container.innerHTML = '<span class="calendar-label" id="timeSlotsPlaceholder">Select a date to see available times</span>';
+      hoursLabel.innerHTML = '<i class="fa-regular fa-calendar-check"></i> Click a date to select it';
+      return;
     }
 
-    async function saveMember(memberId) {
-      const m = familyData[memberId];
-      if (!m) return;
+    const { slots, isWeekend } = getSlotsForDate(dateObj);
+    hoursLabel.innerHTML = '<i class="fa-regular fa-calendar-check"></i> Hours: ' + (isWeekend ? '7:00 AM – 5:00 PM (Weekend)' : '7:00 AM – 10:00 AM (Weekday)');
 
-      const nums = document.querySelectorAll('.phone-num');
-      const types = document.querySelectorAll('.phone-type');
-      const phones = [];
-      nums.forEach((n, i) => {
-        const val = n.value.trim();
-        if (val) phones.push({ number: val, type: types[i]?.value || 'Mobile' });
+    slots.forEach(time => {
+      const span = document.createElement('span');
+      span.className = 'time-slot';
+      span.dataset.time = time;
+      span.textContent = time;
+      if (selectedTime === time) span.classList.add('selected');
+      span.addEventListener('click', function() {
+        document.querySelectorAll('#modalTimeSlots .time-slot').forEach(s => s.classList.remove('selected'));
+        this.classList.add('selected');
+        selectedTime = this.dataset.time;
       });
+      container.appendChild(span);
+    });
+  }
 
-      m.firstName = document.getElementById('f_firstName')?.value || '';
-      m.lastName = document.getElementById('f_lastName')?.value || '';
-      m.relationship = document.getElementById('f_relationship')?.value || 'Self';
-      m.dob = document.getElementById('f_dob')?.value || '';
-      m.gender = document.getElementById('f_gender')?.value || 'Male';
-      m.email = document.getElementById('f_email')?.value || '';
-      m.phones = phones.length > 0 ? phones : [{ number: '', type: 'Mobile' }];
-      m.address = document.getElementById('f_address')?.value || '';
-      m.idCard = { ...m.idCard, number: document.getElementById('f_idNumber')?.value || '', issueDate: document.getElementById('f_idIssue')?.value || '', expiryDate: document.getElementById('f_idExpiry')?.value || '', authority: document.getElementById('f_idAuthority')?.value || '' };
-      m.drivingLicense = { ...m.drivingLicense, number: document.getElementById('f_dlNumber')?.value || '', issueDate: document.getElementById('f_dlIssue')?.value || '', expiryDate: document.getElementById('f_dlExpiry')?.value || '', class: document.getElementById('f_dlClass')?.value || '', restrictions: document.getElementById('f_dlRestrictions')?.value || '', state: document.getElementById('f_dlState')?.value || '' };
-      m.passport = { ...m.passport, number: document.getElementById('f_passportNumber')?.value || '', issueDate: document.getElementById('f_passportIssue')?.value || '', expiryDate: document.getElementById('f_passportExpiry')?.value || '', nationality: document.getElementById('f_passportNationality')?.value || '' };
+  function renderModalCalendar(date) {
+    const year = date.getFullYear();
+    const month = date.getMonth();
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const today = new Date();
+    const todayStr = today.toDateString();
 
-      await saveData();
-      renderMemberList(document.getElementById('searchInput').value);
+    const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    document.getElementById('modalCalendarMonthYear').textContent = monthNames[month] + ' ' + year;
+
+    const tbody = document.getElementById('modalCalendarBody');
+    tbody.innerHTML = '';
+    let row = document.createElement('tr');
+    for (let i = 0; i < firstDay; i++) {
+      const td = document.createElement('td');
+      const span = document.createElement('span');
+      span.className = 'day-cell empty';
+      td.appendChild(span);
+      row.appendChild(td);
     }
-
-    document.getElementById('fileInput').addEventListener('change', async (e) => {
-      const file = e.target.files[0];
-      if (!file || !currentUploadField) return;
-      await handleImageUpload(currentUploadField.memberId, currentUploadField.field, file);
-      currentUploadField = null;
-      e.target.value = '';
-    });
-
-    document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('searchInput').addEventListener('input', (e) => {
-        renderMemberList(e.target.value);
+    for (let day = 1; day <= daysInMonth; day++) {
+      const dateObj = new Date(year, month, day);
+      const dateStr = dateObj.toDateString();
+      const td = document.createElement('td');
+      const span = document.createElement('span');
+      span.className = 'day-cell';
+      span.textContent = day;
+      
+      if (dateObj < new Date(today.getFullYear(), today.getMonth(), today.getDate())) {
+        span.classList.add('disabled');
+      }
+      
+      if (dateStr === todayStr) {
+        span.classList.add('today');
+      }
+      
+      if (selectedDate && dateStr === selectedDate.toDateString()) {
+        span.classList.add('selected');
+      }
+      
+      span.dataset.date = dateStr;
+      span.addEventListener('click', function() {
+        if (this.classList.contains('disabled')) return;
+        const newDate = new Date(this.dataset.date);
+        selectedDate = newDate;
+        selectedTime = null;
+        document.querySelectorAll('#modalCalendarBody .day-cell').forEach(c => c.classList.remove('selected'));
+        this.classList.add('selected');
+        renderTimeSlots(selectedDate);
       });
-      loadData();
+      
+      td.appendChild(span);
+      row.appendChild(td);
+      if ((firstDay + day) % 7 === 0 || day === daysInMonth) {
+        tbody.appendChild(row);
+        row = document.createElement('tr');
+      }
+    }
+  }
+
+  document.getElementById('modalPrevMonth').addEventListener('click', function() {
+    currentDate.setMonth(currentDate.getMonth() - 1);
+    renderModalCalendar(currentDate);
+  });
+
+  document.getElementById('modalNextMonth').addEventListener('click', function() {
+    currentDate.setMonth(currentDate.getMonth() + 1);
+    renderModalCalendar(currentDate);
+  });
+
+  // Confirm booking button
+  document.getElementById('confirmBooking').addEventListener('click', function() {
+    if (!selectedDate) {
+      alert('Please select a date.');
+      return;
+    }
+    if (!selectedTime) {
+      alert('Please select a time.');
+      return;
+    }
+    
+    const dateStr = selectedDate.toLocaleDateString('en-US', { 
+      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' 
     });
-  </script>
+    const timeStr = selectedTime;
+    
+    document.getElementById('selectedDate').value = dateStr + ' at ' + timeStr;
+    document.getElementById('selectedTime').value = timeStr;
+    document.getElementById('selectedInfo').textContent = dateStr + ' at ' + timeStr;
+    document.getElementById('selectedInfo').style.color = '#e8392f';
+  });
+
+  document.getElementById('calendarModal').addEventListener('show.bs.modal', function() {
+    renderModalCalendar(currentDate);
+    renderTimeSlots(selectedDate);
+    if (selectedDate) {
+      document.querySelectorAll('#modalCalendarBody .day-cell').forEach(c => {
+        if (c.dataset.date === selectedDate.toDateString()) {
+          c.classList.add('selected');
+        }
+      });
+    }
+  });
+
+  renderModalCalendar(currentDate);
+  renderTimeSlots(null);
+
+  // AJAX Form Submission
+  document.getElementById('quoteForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const form = this;
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = submitBtn.querySelector('.btn-text');
+    const btnLoading = submitBtn.querySelector('.btn-loading');
+    const messageBox = document.getElementById('formMessageBox');
+    
+    // Show loading
+    btnText.style.display = 'none';
+    btnLoading.style.display = 'inline-block';
+    submitBtn.disabled = true;
+    messageBox.style.display = 'none';
+    
+    try {
+      const formData = new FormData(form);
+      const response = await fetch('https://formsubmit.co/ajax/gtwebstudio101@gmail.com', {
+        method: 'POST',
+        body: formData
+      });
+      
+      if (response.ok) {
+        messageBox.className = '';
+        messageBox.classList.add('success');
+        messageBox.style.display = 'block';
+        messageBox.innerHTML = '<i class="fa-solid fa-circle-check"></i> <strong>Quote Request Sent!</strong><br>We\'ll get back to you within 24 hours.';
+        form.reset();
+        document.getElementById('selectedInfo').textContent = 'Not selected';
+        document.getElementById('selectedInfo').style.color = '';
+        document.getElementById('selectedDate').value = '';
+        document.getElementById('selectedTime').value = '';
+        selectedDate = null;
+        selectedTime = null;
+        renderTimeSlots(null);
+      } else {
+        throw new Error('Submission failed');
+      }
+    } catch (error) {
+      messageBox.className = '';
+      messageBox.classList.add('error');
+      messageBox.style.display = 'block';
+      messageBox.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> <strong>Oops!</strong><br>Something went wrong. Please try again or call us at <a href="tel:+12707340619" style="color:#dc3545;text-decoration:underline;">+1 270-734-0619</a>.';
+    } finally {
+      btnText.style.display = 'inline-block';
+      btnLoading.style.display = 'none';
+      submitBtn.disabled = false;
+    }
+  });
+
+  const toggler = document.querySelector('.navbar-toggler');
+  if (toggler) toggler.addEventListener('click', () => { if (toggler.getAttribute('aria-expanded') !== 'true') gsap.from('#navMenu .nav-item', { x: -20, opacity: 0, duration: 0.3, stagger: 0.06, ease: 'power3.out', delay: 0.1 }); });
+  const track = document.querySelector('.testimonials-track');
+  const dots = document.querySelectorAll('#testimonialDots .dot');
+  if (track && dots.length) track.addEventListener('scroll', () => { const cardWidth = track.querySelector('.testimonial-col').offsetWidth + 16; const index = Math.round(track.scrollLeft / cardWidth); dots.forEach((d, i) => d.classList.toggle('active', i === index)); }, { passive: true });
+  console.log('✅ Animation Engine Loaded');
+});
+</script>
 </body>
 </html>
